@@ -1,0 +1,39 @@
+{
+  "$id": "environment@1.0",
+  "type": "object",
+  "properties": {
+    "interior_exterior": {
+      "type": "string",
+      "enum": [
+        "interior",
+        "exterior",
+        "mixed"
+      ]
+    },
+    "architecture_era": {
+      "type": "string"
+    },
+    "spatial_layout": {
+      "type": "string"
+    },
+    "hero_elements": {
+      "type": "string"
+    },
+    "default_atmosphere": {
+      "type": "string"
+    },
+    "scale_reference": {
+      "type": "string"
+    },
+    "time_of_day": {
+      "type": "string"
+    },
+    "season": {
+      "type": "string"
+    },
+    "weather": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

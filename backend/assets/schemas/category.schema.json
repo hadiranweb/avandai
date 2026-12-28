@@ -1,0 +1,6 @@
+{
+  "$id": "category@1.0",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false
+}

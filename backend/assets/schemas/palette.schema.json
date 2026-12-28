@@ -1,0 +1,38 @@
+{
+  "$id": "palette@1.0",
+  "type": "object",
+  "properties": {
+    "global_palette": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hex", "name", "role"],
+        "properties": {
+          "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "name": { "type": "string" },
+          "role": { "type": "string", "enum": ["60", "30", "10"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "character_color_scripts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "scene": { "type": "string" },
+            "hex": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "scene_color_progression": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,10 @@
+{
+  "$id": "prop@1.0",
+  "type": "object",
+  "properties": {
+    "owner_ref": { "type": "string" },
+    "dimensions": { "type": "string" },
+    "narrative_importance": { "type": "string" }
+  },
+  "additionalProperties": false
+}

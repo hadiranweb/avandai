@@ -1,0 +1,11 @@
+{
+  "$id": "scene@1.0",
+  "type": "object",
+  "properties": {
+    "number": { "type": "integer", "minimum": 1 },
+    "summary": { "type": "string" },
+    "emotional_beat": { "type": "string" },
+    "estimated_duration_sec": { "type": "number", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,12 @@
+{
+  "$id": "voice@1.0",
+  "type": "object",
+  "properties": {
+    "tone": { "type": "string" },
+    "language": { "type": "string" },
+    "accent": { "type": "string" },
+    "pace": { "type": "string" },
+    "provider_voice_id": { "type": "string" }
+  },
+  "additionalProperties": false
+}

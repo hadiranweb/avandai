@@ -1,0 +1,26 @@
+{
+  "$id": "costume@1.0",
+  "type": "object",
+  "properties": {
+    "variant_name": { "type": "string" },
+    "garment_details": { "type": "string", "description": "English. Prompt-ready garment description." },
+    "colors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "role": { "type": "string", "enum": ["primary", "secondary", "accent"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "wear_state": { "type": "string" },
+    "scenes_used": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

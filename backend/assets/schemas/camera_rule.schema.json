@@ -1,0 +1,19 @@
+{
+  "$id": "camera_rule@1.0",
+  "type": "object",
+  "properties": {
+    "aspect_ratio": { "type": "string", "enum": ["16:9", "9:16", "2.39:1", "1:1", "4:3"] },
+    "style": { "type": "string" },
+    "lens_kit": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "framing_rules": { "type": "string" },
+    "motion_vocabulary": { "type": "string" },
+    "forbidden_moves": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

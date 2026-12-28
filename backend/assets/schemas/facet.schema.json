@@ -1,0 +1,9 @@
+{
+  "$id": "facet@1.0",
+  "type": "object",
+  "properties": {
+    "description": { "type": "string" },
+    "details": { "type": "string" }
+  },
+  "additionalProperties": false
+}

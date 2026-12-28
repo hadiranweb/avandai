@@ -1,0 +1,11 @@
+{
+  "$id": "project@1.0",
+  "type": "object",
+  "properties": {
+    "logline": { "type": "string" },
+    "genre": { "type": "string" },
+    "target_audience": { "type": "string" },
+    "total_duration_sec": { "type": "number" }
+  },
+  "additionalProperties": false
+}

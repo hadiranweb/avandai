@@ -1,0 +1,15 @@
+{
+  "$id": "lighting@1.0",
+  "type": "object",
+  "properties": {
+    "time_of_day": { "type": "string" },
+    "key_light_direction": { "type": "string" },
+    "key_light_intensity": { "type": "string" },
+    "key_light_kelvin": { "type": "integer" },
+    "fill_rim": { "type": "string" },
+    "shadow_quality": { "type": "string" },
+    "practical_lights": { "type": "string" },
+    "mood_rationale": { "type": "string" }
+  },
+  "additionalProperties": false
+}

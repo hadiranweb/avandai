@@ -1,0 +1,25 @@
+{
+  "$id": "sound_rule@1.0",
+  "type": "object",
+  "properties": {
+    "music_direction": { "type": "string" },
+    "leitmotifs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "character": { "type": "string" },
+          "theme": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "ambience_layers_by_env": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "foley_palette": { "type": "string" },
+    "dialogue_style": { "type": "string" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,14 @@
+{
+  "$id": "vfx@1.0",
+  "type": "object",
+  "properties": {
+    "category": { "type": "string" },
+    "visual_behavior": { "type": "string" },
+    "interaction_with_light": { "type": "string" },
+    "trigger_scenes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

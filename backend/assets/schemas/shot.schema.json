@@ -1,0 +1,37 @@
+{
+  "$id": "shot@1.0",
+  "type": "object",
+  "required": ["order", "duration_sec"],
+  "properties": {
+    "order": { "type": "integer", "minimum": 1 },
+    "shot_size": { "type": "string", "enum": ["extreme_wide", "wide", "medium_wide", "medium", "medium_close", "close_up", "extreme_close"] },
+    "angle": { "type": "string", "enum": ["eye_level", "low", "high", "dutch", "overhead", "bird_eye"] },
+    "lens": { "type": "integer", "minimum": 8, "maximum": 300 },
+    "movement": { "type": "string", "enum": ["static", "pan", "tilt", "dolly_in", "dolly_out", "tracking", "handheld", "crane", "orbit", "zoom_in", "zoom_out"] },
+    "action_beats": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "dialogue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["character_id", "text"],
+        "properties": {
+          "character_id": { "type": "string" },
+          "text": { "type": "string" },
+          "delivery": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sfx": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "music_cue": { "type": "string" },
+    "duration_sec": { "type": "number", "minimum": 0.5, "maximum": 300 },
+    "first_frame_composition": { "type": "string" }
+  },
+  "additionalProperties": false
+}

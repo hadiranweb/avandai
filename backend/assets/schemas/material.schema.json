@@ -1,0 +1,11 @@
+{
+  "$id": "material@1.0",
+  "type": "object",
+  "properties": {
+    "render_style": { "type": "string" },
+    "surface_classes": { "type": "string" },
+    "roughness_specularity_rules": { "type": "string" },
+    "wear_and_tear": { "type": "string" }
+  },
+  "additionalProperties": false
+}
