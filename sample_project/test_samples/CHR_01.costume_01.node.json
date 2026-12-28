@@ -1,0 +1,41 @@
+{
+  "id": "CHR_01.costume_01",
+  "type": "costume",
+  "schema": "costume@1.0",
+  "rev": 0,
+  "title": "Black Coat",
+  "summary": "Worn matte black coat",
+  "parent": "CHR_01",
+  "children": [],
+  "links": [
+    {
+      "rel": "material_of",
+      "to": "MAT_01"
+    }
+  ],
+  "data": {
+    "variant_name": "Main coat",
+    "garment_details": "Long matte black coat, worn, no shine, charcoal texture",
+    "wear_state": "worn and frayed at edges",
+    "scenes_used": [
+      "SC01",
+      "SC02"
+    ]
+  },
+  "provenance": {
+    "data.garment_details": "explicit",
+    "data.wear_state": "inferred"
+  },
+  "state": {
+    "status": "draft",
+    "locked": false,
+    "stale": false,
+    "stale_reason": null
+  },
+  "meta": {
+    "created_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_by": "test",
+    "source_refs": []
+  }
+}

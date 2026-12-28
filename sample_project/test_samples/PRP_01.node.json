@@ -1,0 +1,37 @@
+{
+  "id": "PRP_01",
+  "type": "prop",
+  "schema": "prop@1.0",
+  "rev": 0,
+  "title": "Cigarette",
+  "summary": "Single cigarette, no branding",
+  "parent": "CAT_ENVIRONMENTS",
+  "children": [],
+  "links": [
+    {
+      "rel": "material_of",
+      "to": "MAT_01"
+    }
+  ],
+  "data": {
+    "owner_ref": "CHR_01",
+    "dimensions": "standard cigarette",
+    "narrative_importance": "high - symbol of self-destruction"
+  },
+  "provenance": {
+    "data.owner_ref": "explicit",
+    "data.narrative_importance": "inferred"
+  },
+  "state": {
+    "status": "draft",
+    "locked": false,
+    "stale": false,
+    "stale_reason": null
+  },
+  "meta": {
+    "created_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_by": "test",
+    "source_refs": []
+  }
+}

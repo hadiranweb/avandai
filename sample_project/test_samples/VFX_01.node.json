@@ -1,0 +1,40 @@
+{
+  "id": "VFX_01",
+  "type": "vfx",
+  "schema": "vfx@1.0",
+  "rev": 0,
+  "title": "Body Reassembly",
+  "summary": "Clay body reforming from asphalt",
+  "parent": "CAT_ENVIRONMENTS",
+  "children": [],
+  "links": [
+    {
+      "rel": "located_in",
+      "to": "ENV_01"
+    }
+  ],
+  "data": {
+    "category": "body transformation",
+    "visual_behavior": "clay pieces float and reassemble",
+    "interaction_with_light": "catches ambient light during reassembly",
+    "trigger_scenes": [
+      "SC04"
+    ]
+  },
+  "provenance": {
+    "data.category": "explicit",
+    "data.visual_behavior": "inferred"
+  },
+  "state": {
+    "status": "draft",
+    "locked": false,
+    "stale": false,
+    "stale_reason": null
+  },
+  "meta": {
+    "created_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_by": "test",
+    "source_refs": []
+  }
+}

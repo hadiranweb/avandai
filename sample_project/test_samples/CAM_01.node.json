@@ -1,0 +1,42 @@
+{
+  "id": "CAM_01",
+  "type": "camera_rule",
+  "schema": "camera_rule@1.0",
+  "rev": 0,
+  "title": "Cinematic Rules",
+  "summary": "24mm-50mm, locked or slow dolly",
+  "parent": "CAT_ENVIRONMENTS",
+  "children": [],
+  "links": [],
+  "data": {
+    "aspect_ratio": "16:9",
+    "style": "cinematic, contemplative",
+    "lens_kit": [
+      "24mm",
+      "35mm",
+      "50mm"
+    ],
+    "framing_rules": "rule of thirds, breathing room",
+    "motion_vocabulary": "static, slow dolly_in, tracking",
+    "forbidden_moves": [
+      "whip pan",
+      "crash zoom"
+    ]
+  },
+  "provenance": {
+    "data.aspect_ratio": "explicit",
+    "data.forbidden_moves": "inferred"
+  },
+  "state": {
+    "status": "draft",
+    "locked": false,
+    "stale": false,
+    "stale_reason": null
+  },
+  "meta": {
+    "created_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_by": "test",
+    "source_refs": []
+  }
+}

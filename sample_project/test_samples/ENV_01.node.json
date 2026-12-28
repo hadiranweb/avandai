@@ -1,0 +1,46 @@
+{
+  "id": "ENV_01",
+  "type": "environment",
+  "schema": "environment@1.0",
+  "rev": 0,
+  "title": "Wheat Field",
+  "summary": "Open wheat field at sunrise",
+  "parent": "CAT_ENVIRONMENTS",
+  "children": [
+    "ENV_01.zone_entrance"
+  ],
+  "links": [
+    {
+      "rel": "lit_by",
+      "to": "LGT_01"
+    },
+    {
+      "rel": "palette",
+      "to": "PAL_01"
+    }
+  ],
+  "data": {
+    "interior_exterior": "exterior",
+    "architecture_era": "natural",
+    "time_of_day": "sunrise",
+    "default_atmosphere": "solemn, mythic",
+    "scale_reference": "waist-high wheat"
+  },
+  "provenance": {
+    "data.interior_exterior": "explicit",
+    "data.time_of_day": "explicit",
+    "data.default_atmosphere": "inferred"
+  },
+  "state": {
+    "status": "draft",
+    "locked": false,
+    "stale": false,
+    "stale_reason": null
+  },
+  "meta": {
+    "created_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_by": "test",
+    "source_refs": []
+  }
+}

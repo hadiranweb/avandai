@@ -1,0 +1,653 @@
+{
+  "spec_version": "3.0.0",
+  "description": "Node type registry. Defines every valid node type, its schema, allowed parents/children/links, assigned agents, and write scopes.",
+  "types": {
+    "project": {
+      "schema": "project@1.0",
+      "allowed_parent": [],
+      "allowed_children": [
+        "category"
+      ],
+      "allowed_links": {},
+      "agents": [
+        "breakdown"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/logline",
+        "/data/genre",
+        "/data/target_audience"
+      ]
+    },
+    "category": {
+      "schema": "category@1.0",
+      "allowed_parent": [
+        "project"
+      ],
+      "allowed_children": [
+        "character",
+        "environment",
+        "lighting",
+        "camera_rule",
+        "material",
+        "vfx",
+        "sound_rule",
+        "prop",
+        "palette",
+        "scene",
+        "input_doc",
+        "prompt"
+      ],
+      "allowed_links": {},
+      "agents": [
+        "breakdown"
+      ],
+      "note": "One per bible folder. Fixed set.",
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/description"
+      ]
+    },
+    "input_doc": {
+      "schema": "input_doc@1.0",
+      "allowed_parent": [
+        "category"
+      ],
+      "allowed_children": [],
+      "allowed_links": {},
+      "agents": [
+        "ingest"
+      ],
+      "data_fields": [
+        "kind",
+        "uri",
+        "sha256",
+        "extracted_text_uri",
+        "asr_engine",
+        "asr_language",
+        "asr_confidence",
+        "verified_by_user"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/kind",
+        "/data/uri",
+        "/data/sha256",
+        "/data/verified_by_user"
+      ]
+    },
+    "character": {
+      "schema": "character@1.0",
+      "allowed_parent": [
+        "category"
+      ],
+      "allowed_children": [
+        "facet",
+        "costume",
+        "voice"
+      ],
+      "allowed_links": {
+        "owns": [
+          "prop"
+        ],
+        "palette": [
+          "palette"
+        ]
+      },
+      "agents": [
+        "character_designer"
+      ],
+      "data_fields": [
+        "role",
+        "demographics",
+        "anatomy_proportions",
+        "personality_acting_notes",
+        "face_dna",
+        "hair_dna",
+        "signature_marks",
+        "seed"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/role",
+        "/data/demographics",
+        "/data/face_dna",
+        "/data/hair_dna",
+        "/data/signature_marks",
+        "/data/personality_acting_notes",
+        "/data/backstory"
+      ]
+    },
+    "facet": {
+      "schema": "facet@1.0",
+      "allowed_parent": [
+        "character",
+        "environment"
+      ],
+      "allowed_children": [],
+      "allowed_links": {
+        "material_of": [
+          "material"
+        ],
+        "palette": [
+          "palette"
+        ]
+      },
+      "note": "face, hair, anatomy, architecture zones etc.",
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/description"
+      ]
+    },
+    "costume": {
+      "schema": "costume@1.0",
+      "allowed_parent": [
+        "character"
+      ],
+      "allowed_children": [],
+      "allowed_links": {
+        "material_of": [
+          "material"
+        ],
+        "palette": [
+          "palette"
+        ]
+      },
+      "data_fields": [
+        "variant_name",
+        "garment_details",
+        "colors",
+        "wear_state",
+        "scenes_used"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/variant_name",
+        "/data/garment_details",
+        "/data/colors",
+        "/data/wear_state",
+        "/data/scenes_used"
+      ]
+    },
+    "voice": {
+      "schema": "voice@1.0",
+      "allowed_parent": [
+        "character"
+      ],
+      "allowed_children": [],
+      "allowed_links": {
+        "speaks_with": [
+          "sound_rule"
+        ]
+      },
+      "data_fields": [
+        "tone",
+        "language",
+        "accent",
+        "pace",
+        "provider_voice_id"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/tone",
+        "/data/language",
+        "/data/accent",
+        "/data/pace"
+      ]
+    },
+    "environment": {
+      "schema": "environment@1.0",
+      "allowed_parent": [
+        "category"
+      ],
+      "allowed_children": [
+        "facet",
+        "zone"
+      ],
+      "allowed_links": {
+        "lit_by": [
+          "lighting"
+        ],
+        "palette": [
+          "palette"
+        ],
+        "uses_vfx": [
+          "vfx"
+        ]
+      },
+      "agents": [
+        "environment_designer"
+      ],
+      "data_fields": [
+        "interior_exterior",
+        "architecture_era",
+        "spatial_layout",
+        "hero_elements",
+        "default_atmosphere",
+        "scale_reference",
+        "time_of_day"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/interior_exterior",
+        "/data/time_of_day",
+        "/data/default_atmosphere",
+        "/data/architecture_era",
+        "/data/hero_elements",
+        "/data/spatial_layout",
+        "/data/season",
+        "/data/weather"
+      ]
+    },
+    "zone": {
+      "schema": "zone@1.0",
+      "allowed_parent": [
+        "environment"
+      ],
+      "allowed_children": [],
+      "allowed_links": {
+        "lit_by": [
+          "lighting"
+        ]
+      },
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/name",
+        "/data/description"
+      ]
+    },
+    "lighting": {
+      "schema": "lighting@1.0",
+      "allowed_parent": [
+        "category"
+      ],
+      "allowed_children": [],
+      "allowed_links": {
+        "located_in": [
+          "environment"
+        ]
+      },
+      "agents": [
+        "lighting_designer"
+      ],
+      "data_fields": [
+        "time_of_day",
+        "key_light_direction",
+        "key_light_intensity",
+        "key_light_kelvin",
+        "fill_rim",
+        "shadow_quality",
+        "practical_lights",
+        "mood_rationale"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/time_of_day",
+        "/data/key_light_direction",
+        "/data/key_light_intensity",
+        "/data/key_light_kelvin",
+        "/data/fill_rim",
+        "/data/shadow_quality",
+        "/data/mood_rationale"
+      ]
+    },
+    "camera_rule": {
+      "schema": "camera_rule@1.0",
+      "allowed_parent": [
+        "category"
+      ],
+      "allowed_children": [],
+      "allowed_links": {},
+      "agents": [
+        "cinematographer"
+      ],
+      "data_fields": [
+        "aspect_ratio",
+        "style",
+        "lens_kit",
+        "framing_rules",
+        "motion_vocabulary",
+        "forbidden_moves"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/aspect_ratio",
+        "/data/style",
+        "/data/lens_kit",
+        "/data/framing_rules",
+        "/data/motion_vocabulary",
+        "/data/forbidden_moves"
+      ]
+    },
+    "material": {
+      "schema": "material@1.0",
+      "allowed_parent": [
+        "category"
+      ],
+      "allowed_children": [],
+      "allowed_links": {},
+      "agents": [
+        "material_designer"
+      ],
+      "data_fields": [
+        "render_style",
+        "surface_classes",
+        "roughness_specularity_rules",
+        "wear_and_tear"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/render_style",
+        "/data/surface_classes",
+        "/data/roughness_specularity_rules",
+        "/data/wear_and_tear"
+      ]
+    },
+    "vfx": {
+      "schema": "vfx@1.0",
+      "allowed_parent": [
+        "category"
+      ],
+      "allowed_children": [],
+      "allowed_links": {
+        "located_in": [
+          "environment"
+        ]
+      },
+      "agents": [
+        "vfx_designer"
+      ],
+      "data_fields": [
+        "category",
+        "visual_behavior",
+        "interaction_with_light",
+        "trigger_scenes"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/category",
+        "/data/visual_behavior",
+        "/data/interaction_with_light",
+        "/data/trigger_scenes"
+      ]
+    },
+    "sound_rule": {
+      "schema": "sound_rule@1.0",
+      "allowed_parent": [
+        "category"
+      ],
+      "allowed_children": [],
+      "allowed_links": {},
+      "agents": [
+        "sound_designer"
+      ],
+      "data_fields": [
+        "music_direction",
+        "leitmotifs",
+        "ambience_layers_by_env",
+        "foley_palette",
+        "dialogue_style"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/music_direction",
+        "/data/leitmotifs",
+        "/data/ambience_layers_by_env",
+        "/data/foley_palette",
+        "/data/dialogue_style"
+      ]
+    },
+    "prop": {
+      "schema": "prop@1.0",
+      "allowed_parent": [
+        "category"
+      ],
+      "allowed_children": [],
+      "allowed_links": {
+        "material_of": [
+          "material"
+        ],
+        "owned_by": [
+          "character"
+        ]
+      },
+      "agents": [
+        "prop_designer"
+      ],
+      "data_fields": [
+        "owner_ref",
+        "dimensions",
+        "narrative_importance"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/owner_ref",
+        "/data/dimensions",
+        "/data/narrative_importance"
+      ]
+    },
+    "palette": {
+      "schema": "palette@1.0",
+      "allowed_parent": [
+        "category"
+      ],
+      "allowed_children": [],
+      "allowed_links": {},
+      "agents": [
+        "color_designer"
+      ],
+      "data_fields": [
+        "global_palette",
+        "character_color_scripts",
+        "scene_color_progression"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/global_palette",
+        "/data/scene_color_progression"
+      ]
+    },
+    "scene": {
+      "schema": "scene@1.0",
+      "allowed_parent": [
+        "category"
+      ],
+      "allowed_children": [
+        "shot"
+      ],
+      "allowed_links": {
+        "located_in": [
+          "environment"
+        ],
+        "lit_by": [
+          "lighting"
+        ]
+      },
+      "agents": [
+        "shot_designer"
+      ],
+      "data_fields": [
+        "number",
+        "summary",
+        "emotional_beat",
+        "estimated_duration_sec"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/number",
+        "/data/emotional_beat",
+        "/data/estimated_duration_sec"
+      ]
+    },
+    "shot": {
+      "schema": "shot@1.0",
+      "allowed_parent": [
+        "scene"
+      ],
+      "allowed_children": [
+        "beat"
+      ],
+      "allowed_links": {
+        "features": [
+          "character",
+          "prop"
+        ],
+        "located_in": [
+          "environment"
+        ],
+        "lit_by": [
+          "lighting"
+        ],
+        "uses_vfx": [
+          "vfx"
+        ],
+        "shot_with_rules": [
+          "camera_rule"
+        ],
+        "wears": [
+          "costume"
+        ]
+      },
+      "agents": [
+        "shot_designer"
+      ],
+      "data_fields": [
+        "order",
+        "shot_size",
+        "angle",
+        "lens",
+        "movement",
+        "action_beats",
+        "dialogue",
+        "sfx",
+        "music_cue",
+        "duration_sec",
+        "first_frame_composition"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/order",
+        "/data/shot_size",
+        "/data/angle",
+        "/data/lens",
+        "/data/movement",
+        "/data/action_beats",
+        "/data/dialogue",
+        "/data/sfx",
+        "/data/duration_sec",
+        "/data/first_frame_composition"
+      ]
+    },
+    "beat": {
+      "schema": "beat@1.0",
+      "allowed_parent": [
+        "shot"
+      ],
+      "allowed_children": [],
+      "allowed_links": {
+        "features": [
+          "character"
+        ]
+      },
+      "data_fields": [
+        "order",
+        "action",
+        "duration_sec"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/order",
+        "/data/description",
+        "/data/duration_sec"
+      ]
+    },
+    "prompt": {
+      "schema": "prompt@1.0",
+      "allowed_parent": [
+        "category"
+      ],
+      "allowed_children": [],
+      "allowed_links": {
+        "targets": [
+          "character",
+          "costume",
+          "environment",
+          "prop",
+          "shot",
+          "palette"
+        ],
+        "depends_on": [
+          "prompt"
+        ]
+      },
+      "agents": [
+        "prompt_compiler"
+      ],
+      "data_fields": [
+        "prompt_type",
+        "current_version",
+        "versions",
+        "target_model_provider",
+        "target_model_name",
+        "target_model_params",
+        "selected_asset_id"
+      ],
+      "write_scope": [
+        "/title",
+        "/summary",
+        "/data/prompt_text",
+        "/data/negative_prompt",
+        "/data/model",
+        "/data/parameters"
+      ]
+    }
+  },
+  "link_relations": [
+    "contains",
+    "features",
+    "located_in",
+    "lit_by",
+    "uses_vfx",
+    "uses_prop",
+    "owns",
+    "wears",
+    "palette",
+    "material_of",
+    "shot_with_rules",
+    "speaks_with",
+    "targets",
+    "depends_on",
+    "derived_from",
+    "owned_by"
+  ],
+  "validation_rules": [
+    "type must exist in registry",
+    "schema must match type's schema id",
+    "parent type in allowed_parent",
+    "every child type in allowed_children",
+    "each link.rel allowed for the type",
+    "each link target type in the allowed list for that rel",
+    "no cycles in containment",
+    "no orphan references",
+    "ids unique"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "PMT_01",
+  "type": "prompt",
+  "schema": "prompt@1.0",
+  "rev": 0,
+  "title": "Shot 1 Keyframe",
+  "summary": "First frame prompt for SC01_SH01",
+  "parent": "CAT_SHOTS",
+  "children": [],
+  "links": [
+    {
+      "rel": "targets",
+      "to": "SC01_SH01"
+    }
+  ],
+  "data": {
+    "prompt_type": "image",
+    "current_version": 1,
+    "versions": [
+      {
+        "v": 1,
+        "text": "Cinematic wide shot, clay sculpting aesthetic...",
+        "origin": "llm",
+        "parent_version": null,
+        "amendment_note": null,
+        "status": "approved",
+        "review_note": "Good composition"
+      }
+    ],
+    "target_model_provider": "midjourney",
+    "target_model_name": "v6",
+    "target_model_params": {
+      "ar": "16:9",
+      "style": "raw"
+    },
+    "selected_asset_id": null
+  },
+  "provenance": {
+    "data.prompt_type": "explicit",
+    "data.versions": "explicit"
+  },
+  "state": {
+    "status": "draft",
+    "locked": false,
+    "stale": false,
+    "stale_reason": null
+  },
+  "meta": {
+    "created_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_by": "test",
+    "source_refs": []
+  }
+}

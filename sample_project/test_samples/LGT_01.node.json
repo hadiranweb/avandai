@@ -1,0 +1,40 @@
+{
+  "id": "LGT_01",
+  "type": "lighting",
+  "schema": "lighting@1.0",
+  "rev": 0,
+  "title": "Sunrise Backlight",
+  "summary": "Warm backlight from rising sun",
+  "parent": "CAT_ENVIRONMENTS",
+  "children": [],
+  "links": [
+    {
+      "rel": "located_in",
+      "to": "ENV_01"
+    }
+  ],
+  "data": {
+    "time_of_day": "sunrise",
+    "key_light_direction": "from behind subjects",
+    "key_light_intensity": "medium-strong",
+    "key_light_kelvin": 3500,
+    "fill_rim": "warm rim on shoulders and hair",
+    "mood_rationale": "mythic, solemn"
+  },
+  "provenance": {
+    "data.time_of_day": "explicit",
+    "data.mood_rationale": "inferred"
+  },
+  "state": {
+    "status": "draft",
+    "locked": false,
+    "stale": false,
+    "stale_reason": null
+  },
+  "meta": {
+    "created_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_by": "test",
+    "source_refs": []
+  }
+}

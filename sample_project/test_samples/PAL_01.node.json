@@ -1,0 +1,52 @@
+{
+  "id": "PAL_01",
+  "type": "palette",
+  "schema": "palette@1.0",
+  "rev": 0,
+  "title": "Main Palette",
+  "summary": "Burnt wheat, charcoal, cold gray",
+  "parent": "CAT_ENVIRONMENTS",
+  "children": [],
+  "links": [],
+  "data": {
+    "global_palette": [
+      {
+        "hex": "#C4956A",
+        "name": "Burnt Wheat",
+        "role": "60"
+      },
+      {
+        "hex": "#2C2C2C",
+        "name": "Charcoal",
+        "role": "30"
+      },
+      {
+        "hex": "#6B7B8D",
+        "name": "Cold Gray",
+        "role": "10"
+      }
+    ],
+    "character_color_scripts": {},
+    "scene_color_progression": [
+      "warm sunrise",
+      "cold urban",
+      "white void"
+    ]
+  },
+  "provenance": {
+    "data.global_palette": "explicit",
+    "data.scene_color_progression": "inferred"
+  },
+  "state": {
+    "status": "draft",
+    "locked": false,
+    "stale": false,
+    "stale_reason": null
+  },
+  "meta": {
+    "created_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_by": "test",
+    "source_refs": []
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "MAT_01",
+  "type": "material",
+  "schema": "material@1.0",
+  "rev": 0,
+  "title": "Clay Coat",
+  "summary": "Matte clay-textured fabric",
+  "parent": "CAT_ENVIRONMENTS",
+  "children": [],
+  "links": [],
+  "data": {
+    "render_style": "clay sculpting",
+    "surface_classes": "matte fabric",
+    "roughness_specularity_rules": "zero specularity, visible tool marks",
+    "wear_and_tear": "frayed edges, subtle cracks"
+  },
+  "provenance": {
+    "data.render_style": "explicit",
+    "data.roughness_specularity_rules": "inferred"
+  },
+  "state": {
+    "status": "draft",
+    "locked": false,
+    "stale": false,
+    "stale_reason": null
+  },
+  "meta": {
+    "created_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_by": "test",
+    "source_refs": []
+  }
+}

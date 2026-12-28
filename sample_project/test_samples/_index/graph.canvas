@@ -1,0 +1,427 @@
+{
+  "nodes": [
+    {
+      "id": "PRJ_01",
+      "type": "text",
+      "x": 100,
+      "y": 50,
+      "width": 200,
+      "height": 80,
+      "text": "# DAY Music Video\nA dark surreal music video about repetition and historical trauma\n\n*project • draft*",
+      "color": "#4A90D9"
+    },
+    {
+      "id": "CAT_CHARACTERS",
+      "type": "text",
+      "x": 100,
+      "y": 190,
+      "width": 200,
+      "height": 80,
+      "text": "# Characters\nCharacters collection\n\n*category • draft*",
+      "color": "#7B68EE"
+    },
+    {
+      "id": "CAT_ENVIRONMENTS",
+      "type": "text",
+      "x": 340,
+      "y": 190,
+      "width": 200,
+      "height": 80,
+      "text": "# Environments\nEnvironments collection\n\n*category • draft*",
+      "color": "#7B68EE"
+    },
+    {
+      "id": "CAT_INPUTS",
+      "type": "text",
+      "x": 580,
+      "y": 190,
+      "width": 200,
+      "height": 80,
+      "text": "# Inputs\nInputs collection\n\n*category • draft*",
+      "color": "#7B68EE"
+    },
+    {
+      "id": "CAT_SHOTS",
+      "type": "text",
+      "x": 820,
+      "y": 190,
+      "width": 200,
+      "height": 80,
+      "text": "# Storyboard\nStoryboard collection\n\n*category • draft*",
+      "color": "#7B68EE"
+    },
+    {
+      "id": "CAM_01",
+      "type": "text",
+      "x": 100,
+      "y": 330,
+      "width": 200,
+      "height": 80,
+      "text": "# Cinematic Rules\n24mm-50mm, locked or slow dolly\n\n*camera_rule • draft*",
+      "color": "#9B59B6"
+    },
+    {
+      "id": "CHR_01",
+      "type": "text",
+      "x": 340,
+      "y": 330,
+      "width": 200,
+      "height": 80,
+      "text": "# Subject/Mehran\nAdult male protagonist, weary, barefoot\n\n*character • draft*",
+      "color": "#E74C3C"
+    },
+    {
+      "id": "DOC_01",
+      "type": "text",
+      "x": 580,
+      "y": 330,
+      "width": 200,
+      "height": 80,
+      "text": "# Scenario\nMain scenario text\n\n*input_doc • approved*",
+      "color": "#607D8B"
+    },
+    {
+      "id": "ENV_01",
+      "type": "text",
+      "x": 820,
+      "y": 330,
+      "width": 200,
+      "height": 80,
+      "text": "# Wheat Field\nOpen wheat field at sunrise\n\n*environment • draft*",
+      "color": "#2ECC71"
+    },
+    {
+      "id": "LGT_01",
+      "type": "text",
+      "x": 1060,
+      "y": 330,
+      "width": 200,
+      "height": 80,
+      "text": "# Sunrise Backlight\nWarm backlight from rising sun\n\n*lighting • draft*",
+      "color": "#F39C12"
+    },
+    {
+      "id": "MAT_01",
+      "type": "text",
+      "x": 1300,
+      "y": 330,
+      "width": 200,
+      "height": 80,
+      "text": "# Clay Coat\nMatte clay-textured fabric\n\n*material • draft*",
+      "color": "#1ABC9C"
+    },
+    {
+      "id": "PAL_01",
+      "type": "text",
+      "x": 1540,
+      "y": 330,
+      "width": 200,
+      "height": 80,
+      "text": "# Main Palette\nBurnt wheat, charcoal, cold gray\n\n*palette • draft*",
+      "color": "#E91E63"
+    },
+    {
+      "id": "PMT_01",
+      "type": "text",
+      "x": 1780,
+      "y": 330,
+      "width": 200,
+      "height": 80,
+      "text": "# Shot 1 Keyframe\nFirst frame prompt for SC01_SH01\n\n*prompt • draft*",
+      "color": "#FF9800"
+    },
+    {
+      "id": "PRP_01",
+      "type": "text",
+      "x": 2020,
+      "y": 330,
+      "width": 200,
+      "height": 80,
+      "text": "# Cigarette\nSingle cigarette, no branding\n\n*prop • draft*",
+      "color": "#95A5A6"
+    },
+    {
+      "id": "SC01",
+      "type": "text",
+      "x": 2260,
+      "y": 330,
+      "width": 200,
+      "height": 80,
+      "text": "# Scene 1: Wheat Field\nOpera group at sunrise\n\n*scene • draft*",
+      "color": "#00BCD4"
+    },
+    {
+      "id": "SND_01",
+      "type": "text",
+      "x": 2500,
+      "y": 330,
+      "width": 200,
+      "height": 80,
+      "text": "# Sound Design\nDark orchestral with operatic vocals\n\n*sound_rule • draft*",
+      "color": "#3498DB"
+    },
+    {
+      "id": "VFX_01",
+      "type": "text",
+      "x": 2740,
+      "y": 330,
+      "width": 200,
+      "height": 80,
+      "text": "# Body Reassembly\nClay body reforming from asphalt\n\n*vfx • draft*",
+      "color": "#E67E22"
+    },
+    {
+      "id": "CHR_01.costume_01",
+      "type": "text",
+      "x": 100,
+      "y": 470,
+      "width": 200,
+      "height": 80,
+      "text": "# Black Coat\nWorn matte black coat\n\n*costume • draft*",
+      "color": "#607D8B"
+    },
+    {
+      "id": "CHR_01.face",
+      "type": "text",
+      "x": 340,
+      "y": 470,
+      "width": 200,
+      "height": 80,
+      "text": "# Face\nTired face with stubble\n\n*facet • draft*",
+      "color": "#795548"
+    },
+    {
+      "id": "CHR_01.voice",
+      "type": "text",
+      "x": 580,
+      "y": 470,
+      "width": 200,
+      "height": 80,
+      "text": "# Voice\nWeary low tone, Persian\n\n*voice • draft*",
+      "color": "#8BC34A"
+    },
+    {
+      "id": "ENV_01.zone_entrance",
+      "type": "text",
+      "x": 820,
+      "y": 470,
+      "width": 200,
+      "height": 80,
+      "text": "# Field Entrance\nWhere the group stands\n\n*zone • draft*",
+      "color": "#009688"
+    },
+    {
+      "id": "SC01_SH01",
+      "type": "text",
+      "x": 1060,
+      "y": 470,
+      "width": 200,
+      "height": 80,
+      "text": "# Shot 1: Wide wheat field\nWide shot of opera group standing still in wheat field\n\n*shot • draft*",
+      "color": "#FF5722"
+    },
+    {
+      "id": "SC01_SH01_B01",
+      "type": "text",
+      "x": 100,
+      "y": 610,
+      "width": 200,
+      "height": 80,
+      "text": "# Beat 1: Group stands\nGroup stands motionless in wheat field\n\n*beat • draft*",
+      "color": "#FFC107"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_CHR_01.costume_01_MAT_01_material_of",
+      "fromNode": "CHR_01.costume_01",
+      "toNode": "MAT_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "material_of"
+    },
+    {
+      "id": "edge_CHR_01_CHR_01.face",
+      "fromNode": "CHR_01",
+      "toNode": "CHR_01.face",
+      "color": "#666666",
+      "style": "solid"
+    },
+    {
+      "id": "edge_CHR_01_CHR_01.costume_01",
+      "fromNode": "CHR_01",
+      "toNode": "CHR_01.costume_01",
+      "color": "#666666",
+      "style": "solid"
+    },
+    {
+      "id": "edge_CHR_01_CHR_01.voice",
+      "fromNode": "CHR_01",
+      "toNode": "CHR_01.voice",
+      "color": "#666666",
+      "style": "solid"
+    },
+    {
+      "id": "edge_CHR_01_PRP_01_owns",
+      "fromNode": "CHR_01",
+      "toNode": "PRP_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "owns"
+    },
+    {
+      "id": "edge_CHR_01_PAL_01_palette",
+      "fromNode": "CHR_01",
+      "toNode": "PAL_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "palette"
+    },
+    {
+      "id": "edge_ENV_01_ENV_01.zone_entrance",
+      "fromNode": "ENV_01",
+      "toNode": "ENV_01.zone_entrance",
+      "color": "#666666",
+      "style": "solid"
+    },
+    {
+      "id": "edge_ENV_01_LGT_01_lit_by",
+      "fromNode": "ENV_01",
+      "toNode": "LGT_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "lit_by"
+    },
+    {
+      "id": "edge_ENV_01_PAL_01_palette",
+      "fromNode": "ENV_01",
+      "toNode": "PAL_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "palette"
+    },
+    {
+      "id": "edge_LGT_01_ENV_01_located_in",
+      "fromNode": "LGT_01",
+      "toNode": "ENV_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "located_in"
+    },
+    {
+      "id": "edge_PMT_01_SC01_SH01_targets",
+      "fromNode": "PMT_01",
+      "toNode": "SC01_SH01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "targets"
+    },
+    {
+      "id": "edge_PRJ_01_CAT_INPUTS",
+      "fromNode": "PRJ_01",
+      "toNode": "CAT_INPUTS",
+      "color": "#666666",
+      "style": "solid"
+    },
+    {
+      "id": "edge_PRJ_01_CAT_CHARACTERS",
+      "fromNode": "PRJ_01",
+      "toNode": "CAT_CHARACTERS",
+      "color": "#666666",
+      "style": "solid"
+    },
+    {
+      "id": "edge_PRJ_01_CAT_ENVIRONMENTS",
+      "fromNode": "PRJ_01",
+      "toNode": "CAT_ENVIRONMENTS",
+      "color": "#666666",
+      "style": "solid"
+    },
+    {
+      "id": "edge_PRJ_01_CAT_SHOTS",
+      "fromNode": "PRJ_01",
+      "toNode": "CAT_SHOTS",
+      "color": "#666666",
+      "style": "solid"
+    },
+    {
+      "id": "edge_PRP_01_MAT_01_material_of",
+      "fromNode": "PRP_01",
+      "toNode": "MAT_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "material_of"
+    },
+    {
+      "id": "edge_SC01_SC01_SH01",
+      "fromNode": "SC01",
+      "toNode": "SC01_SH01",
+      "color": "#666666",
+      "style": "solid"
+    },
+    {
+      "id": "edge_SC01_ENV_01_located_in",
+      "fromNode": "SC01",
+      "toNode": "ENV_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "located_in"
+    },
+    {
+      "id": "edge_SC01_LGT_01_lit_by",
+      "fromNode": "SC01",
+      "toNode": "LGT_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "lit_by"
+    },
+    {
+      "id": "edge_SC01_SH01_CHR_01_features",
+      "fromNode": "SC01_SH01",
+      "toNode": "CHR_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "features"
+    },
+    {
+      "id": "edge_SC01_SH01_ENV_01_located_in",
+      "fromNode": "SC01_SH01",
+      "toNode": "ENV_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "located_in"
+    },
+    {
+      "id": "edge_SC01_SH01_LGT_01_lit_by",
+      "fromNode": "SC01_SH01",
+      "toNode": "LGT_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "lit_by"
+    },
+    {
+      "id": "edge_SC01_SH01_CAM_01_shot_with_rules",
+      "fromNode": "SC01_SH01",
+      "toNode": "CAM_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "shot_with_rules"
+    },
+    {
+      "id": "edge_SC01_SH01_B01_CHR_01_features",
+      "fromNode": "SC01_SH01_B01",
+      "toNode": "CHR_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "features"
+    },
+    {
+      "id": "edge_VFX_01_ENV_01_located_in",
+      "fromNode": "VFX_01",
+      "toNode": "ENV_01",
+      "color": "#AAAAAA",
+      "style": "dashed",
+      "label": "located_in"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "SC01_SH01",
+  "type": "shot",
+  "schema": "shot@1.0",
+  "rev": 0,
+  "title": "Shot 1: Wide wheat field",
+  "summary": "Wide shot of opera group standing still in wheat field",
+  "parent": "SC01",
+  "children": [],
+  "links": [
+    {
+      "rel": "features",
+      "to": "CHR_01"
+    },
+    {
+      "rel": "located_in",
+      "to": "ENV_01"
+    },
+    {
+      "rel": "lit_by",
+      "to": "LGT_01"
+    },
+    {
+      "rel": "shot_with_rules",
+      "to": "CAM_01"
+    }
+  ],
+  "data": {
+    "order": 1,
+    "shot_size": "wide",
+    "angle": "eye_level",
+    "lens": 24,
+    "movement": "static",
+    "action_beats": [
+      "Group stands motionless",
+      "Sun rises slowly behind"
+    ],
+    "dialogue": [],
+    "sfx": [
+      "wind",
+      "wheat rustling"
+    ],
+    "duration_sec": 4.8,
+    "first_frame_composition": "Group centered, wheat to horizon, sun at horizon line"
+  },
+  "provenance": {
+    "data.order": "explicit",
+    "data.shot_size": "inferred",
+    "data.duration_sec": "inferred"
+  },
+  "state": {
+    "status": "draft",
+    "locked": false,
+    "stale": false,
+    "stale_reason": null
+  },
+  "meta": {
+    "created_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_by": "test",
+    "source_refs": []
+  }
+}

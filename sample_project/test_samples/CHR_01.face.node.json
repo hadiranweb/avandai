@@ -1,0 +1,29 @@
+{
+  "id": "CHR_01.face",
+  "type": "facet",
+  "schema": "facet@1.0",
+  "rev": 0,
+  "title": "Face",
+  "summary": "Tired face with stubble",
+  "parent": "CHR_01",
+  "children": [],
+  "links": [],
+  "data": {
+    "description": "Weary adult male face, dark sunken eyes, 5 o'clock shadow"
+  },
+  "provenance": {
+    "data.description": "inferred"
+  },
+  "state": {
+    "status": "draft",
+    "locked": false,
+    "stale": false,
+    "stale_reason": null
+  },
+  "meta": {
+    "created_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_by": "test",
+    "source_refs": []
+  }
+}

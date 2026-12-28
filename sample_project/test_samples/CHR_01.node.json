@@ -1,0 +1,49 @@
+{
+  "id": "CHR_01",
+  "type": "character",
+  "schema": "character@1.0",
+  "rev": 0,
+  "title": "Subject/Mehran",
+  "summary": "Adult male protagonist, weary, barefoot",
+  "parent": "CAT_CHARACTERS",
+  "children": [
+    "CHR_01.face",
+    "CHR_01.costume_01",
+    "CHR_01.voice"
+  ],
+  "links": [
+    {
+      "rel": "owns",
+      "to": "PRP_01"
+    },
+    {
+      "rel": "palette",
+      "to": "PAL_01"
+    }
+  ],
+  "data": {
+    "role": "protagonist",
+    "demographics": "Adult male, 30s",
+    "face_dna": "Tired face, dark eyes, stubble, defined jawline",
+    "hair_dna": "Short dark messy hair",
+    "signature_marks": "Knife tattoo under throat",
+    "seed": 42
+  },
+  "provenance": {
+    "data.role": "explicit",
+    "data.face_dna": "inferred",
+    "data.hair_dna": "inferred"
+  },
+  "state": {
+    "status": "draft",
+    "locked": false,
+    "stale": false,
+    "stale_reason": null
+  },
+  "meta": {
+    "created_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_by": "test",
+    "source_refs": []
+  }
+}

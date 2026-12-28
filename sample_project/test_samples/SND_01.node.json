@@ -1,0 +1,41 @@
+{
+  "id": "SND_01",
+  "type": "sound_rule",
+  "schema": "sound_rule@1.0",
+  "rev": 0,
+  "title": "Sound Design",
+  "summary": "Dark orchestral with operatic vocals",
+  "parent": "CAT_ENVIRONMENTS",
+  "children": [],
+  "links": [],
+  "data": {
+    "music_direction": "dark orchestral, operatic vocals, building tension",
+    "leitmotifs": [
+      {
+        "character": "CHR_01",
+        "theme": "repetition motif"
+      }
+    ],
+    "ambience_layers_by_env": {
+      "ENV_01": "wind, wheat rustling"
+    },
+    "foley_palette": "footsteps, match strike, smoke exhale",
+    "dialogue_style": "direct, intimate"
+  },
+  "provenance": {
+    "data.music_direction": "explicit",
+    "data.ambience_layers_by_env": "inferred"
+  },
+  "state": {
+    "status": "draft",
+    "locked": false,
+    "stale": false,
+    "stale_reason": null
+  },
+  "meta": {
+    "created_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_at": "2026-12-27T01:00:37.259276+00:00",
+    "updated_by": "test",
+    "source_refs": []
+  }
+}
