@@ -1,4 +1,4 @@
-# Pardkhan — Visual Content OS
+# AVANDAI — Visual Content OS
 
 **Fractal Micro-Document Graph Engine for AI-assisted Animation Production**
 
