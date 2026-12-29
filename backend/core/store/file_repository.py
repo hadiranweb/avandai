@@ -82,3 +82,21 @@ class FileRepository:
 
     def count(self) -> int:
         return len(self.list_ids())
+
+    # ----- Manifest persistence (interface parity with PostgresRepository) -
+
+    def save_manifest(self, manifest: dict) -> None:
+        """Write graph.manifest.json under _index/ (deterministic bytes)."""
+        from ..engine.manifest import manifest_bytes
+
+        out_path = self.root / "_index" / "graph.manifest.json"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(out_path, "wb") as f:
+            f.write(manifest_bytes(manifest))
+
+    def load_manifest(self) -> Optional[dict]:
+        path = self.root / "_index" / "graph.manifest.json"
+        if not path.exists():
+            return None
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)

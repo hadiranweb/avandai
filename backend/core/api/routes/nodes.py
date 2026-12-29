@@ -85,35 +85,29 @@ async def get_context_for_node(node_id: str, ctx: AppContext = Depends(get_conte
     )
 
 
-@router.post("/nodes/{node_id}/patch", responses={400: {"model": ErrorResponse}, 404: {"model": ErrorResponse}})
+@router.post("/nodes/{node_id}/patch", responses={400: {"model": ErrorResponse}, 403: {"model": ErrorResponse}, 404: {"model": ErrorResponse}, 409: {"model": ErrorResponse}})
 async def apply_patch(node_id: str, request: PatchRequest, ctx: AppContext = Depends(get_context)):
     """
-    Apply a patch to a node (admin endpoint).
-    
-    Validates write scope, schema, and locking before applying.
+    Apply a patch to a node via the commit pipeline.
+
+    Pipeline order: RBAC → apply in memory → schema validation →
+    graph validation → If-Match rev check → atomic write →
+    reindex manifest → stale propagation → emit event.
+
+    Errors: 403 forbidden/locked, 400 validation, 404 missing, 409 rev conflict.
     """
-    node = ctx.repo.load(node_id)
-    if not node:
-        raise HTTPException(status_code=404, detail=f"Node '{node_id}' not found")
-    
+    from ...engine.commit_pipeline import CommitError
+
     try:
-        new_node = ctx.patch_engine.apply_and_validate(node, request.patch, request.agent_type)
-        ctx.repo.save(new_node)
-        
-        ctx.events.emit("node.patched", {
-            "id": node_id,
-            "patch": request.patch,
-            "by": request.agent_type,
-            "reasoning": request.reasoning
-        }, node_id=node_id)
-        
-        return {
-            "status": "applied",
-            "node_id": node_id,
-            "new_rev": new_node["rev"]
-        }
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return ctx.commit_pipeline.commit(
+            node_id=node_id,
+            patch=request.patch,
+            agent_type=request.agent_type,
+            expected_rev=request.expected_rev,
+            reasoning=request.reasoning,
+        )
+    except CommitError as e:
+        raise HTTPException(status_code=e.status_code, detail=e.message)
 
 
 @router.post("/nodes/{node_id}/status", responses={400: {"model": ErrorResponse}, 404: {"model": ErrorResponse}})
@@ -136,7 +130,8 @@ async def change_status(node_id: str, request: StatusRequest, ctx: AppContext = 
         manifest_builder=ctx.chat_engine.manifest_builder,
         type_registry=ctx.type_registry,
         agent_type=request.agent_type,
-        focused_node_id=node_id
+        focused_node_id=node_id,
+        commit_pipeline=ctx.commit_pipeline,
     )
     
     result = tools.mark_node(node_id, request.status)

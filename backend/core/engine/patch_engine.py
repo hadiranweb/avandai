@@ -149,6 +149,14 @@ class PatchEngine:
         # 2. Apply patch
         new_node = apply_patch(node, patch)
 
+        # 2b. Identity guard: 'id' is immutable — any patch that changes it
+        # (including whole-document replace) is rejected.
+        if new_node.get("id") != node.get("id"):
+            raise ValueError(
+                f"ID mutation rejected: node id is immutable "
+                f"('{node.get('id')}' -> '{new_node.get('id')}')"
+            )
+
         # 3. Validate envelope
         if self.envelope_schema:
             validator = jsonschema.Draft202012Validator(self.envelope_schema)

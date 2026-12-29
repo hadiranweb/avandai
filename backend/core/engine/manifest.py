@@ -11,13 +11,31 @@ from pathlib import Path
 from collections import defaultdict
 
 
+def _deterministic_generated_at(nodes: list[dict]) -> str:
+    """Derive generated_at from node content (max meta.updated_at).
+
+    This makes the manifest byte-identical when rebuilt from the same
+    node set — no wall-clock timestamps leak into the output.
+    """
+    stamps = [n.get("meta", {}).get("updated_at", "") for n in nodes]
+    stamps = [s for s in stamps if s]
+    return max(stamps) if stamps else "1970-01-01T00:00:00+00:00"
+
+
+def manifest_bytes(manifest: dict) -> bytes:
+    """Serialize a manifest to its canonical byte form (deterministic)."""
+    text = json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True)
+    return (text + "\n").encode("utf-8")
+
+
 def build_manifest(nodes: list[dict], project_id: str = "") -> dict:
     """Build a complete graph manifest from a list of nodes.
 
     Returns a dict ready to be serialized as graph.manifest.json.
     Format is directly consumable by React Flow / Cytoscape adapters.
+    Deterministic: same nodes in → byte-identical manifest out.
     """
-    now = datetime.now(timezone.utc).isoformat()
+    now = _deterministic_generated_at(nodes)
 
     # Build node entries
     node_entries = []
@@ -89,17 +107,22 @@ def save_manifest(manifest: dict, output_dir: str | Path) -> Path:
     out_path = Path(output_dir) / "_index" / "graph.manifest.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    content = json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(content)
-        f.write("\n")
+    with open(out_path, "wb") as f:
+        f.write(manifest_bytes(manifest))
 
     return out_path
 
 
 def rebuild_manifest(repo, project_id: str = "") -> dict:
-    """Scan repository, build and save manifest. Returns manifest dict."""
+    """Scan repository, build and save manifest. Returns manifest dict.
+
+    Uses repo.save_manifest() when the repository supports it
+    (FileRepository, PostgresRepository); falls back to file output.
+    """
     nodes = repo.scan_all()
     manifest = build_manifest(nodes, project_id)
-    save_manifest(manifest, repo.root)
+    if hasattr(repo, "save_manifest"):
+        repo.save_manifest(manifest)
+    else:
+        save_manifest(manifest, repo.root)
     return manifest

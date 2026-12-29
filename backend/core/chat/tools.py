@@ -30,7 +30,7 @@ class ScopedChatTools:
     
     def __init__(self, repo, patch_engine, rbac, locking, impact_analyzer, 
                  event_bus, manifest_builder, type_registry, agent_type: str,
-                 focused_node_id: str):
+                 focused_node_id: str, commit_pipeline=None):
         self.repo = repo
         self.patch_engine = patch_engine
         self.rbac = rbac
@@ -42,6 +42,12 @@ class ScopedChatTools:
         self.agent_type = agent_type
         self.focused_node_id = focused_node_id
         self.pending_patches = []  # Track patches proposed this session
+        # Single write path (T2): every mutation goes through the commit pipeline.
+        if commit_pipeline is None:
+            from ..engine.commit_pipeline import CommitPipeline
+            commit_pipeline = CommitPipeline(repo=repo, patch_engine=patch_engine,
+                                             rbac=rbac, locking=locking, events=event_bus)
+        self.pipeline = commit_pipeline
     
     # ===== Tool 1: read_node =====
     def read_node(self, node_id: str) -> dict:
@@ -259,53 +265,23 @@ class ScopedChatTools:
         Returns:
             dict with result
         """
-        node = self.repo.load(node_id)
-        if not node:
-            return {"error": f"Node '{node_id}' not found"}
-        
-        old_status = node["state"]["status"]
-        
-        # State machine validation
-        valid_transitions = {
-            "draft": ["in_review"],
-            "inferred": ["draft", "in_review"],
-            "in_review": ["approved", "draft"],
-            "approved": ["draft"],  # Can be reverted
-        }
-        
-        allowed = valid_transitions.get(old_status, [])
-        if status not in allowed:
-            return {
-                "error": f"Cannot transition from '{old_status}' to '{status}'. Allowed: {allowed}"
-            }
-        
-        # Apply state change
-        new_node = copy.deepcopy(node)
-        new_node["state"]["status"] = status
-        new_node["state"]["locked"] = (status == "approved")
-        new_node["rev"] += 1
-        new_node["meta"]["updated_at"] = datetime.now(timezone.utc).isoformat()
-        new_node["meta"]["updated_by"] = f"agent:{self.agent_type}"
-        
-        # Save
-        self.repo.save(new_node)
-        
-        self.events.emit("node.status_changed", {
-            "id": node_id,
-            "from": old_status,
-            "to": status,
-            "by": self.agent_type
-        }, node_id=node_id)
-        
+        from ..engine.commit_pipeline import CommitError
+        try:
+            res = self.pipeline.change_status(
+                node_id, status, agent_type=self.agent_type
+            )
+        except CommitError as e:
+            return {"error": e.message}
+        # Preserve the tool response contract consumed by chat + API clients.
         return {
             "status": "ok",
             "node_id": node_id,
-            "from": old_status,
-            "to": status,
-            "locked": new_node["state"]["locked"],
-            "rev": new_node["rev"]
+            "from": res["previous_status"],
+            "to": res["status"],
+            "locked": res["locked"],
+            "rev": res["new_rev"],
         }
-    
+
     # ===== Tool 6: get_manifest =====
     def get_manifest(self) -> dict:
         """
@@ -332,52 +308,29 @@ class ScopedChatTools:
         Returns:
             list of commit results
         """
+        from ..engine.commit_pipeline import CommitError
         results = []
-        
         for pending in self.pending_patches:
             node_id = pending["node_id"]
-            node = self.repo.load(node_id)
-            
-            if not node:
-                results.append({"node_id": node_id, "error": "node no longer exists"})
-                continue
-            
-            # Re-validate with current state
             try:
-                new_node = self.patch_engine.apply_and_validate(
-                    node, pending["patch"], self.agent_type
+                res = self.pipeline.commit(
+                    node_id=node_id,
+                    patch=pending["patch"],
+                    agent_type=self.agent_type,
+                    reasoning=pending.get("reasoning", ""),
                 )
-                self.repo.save(new_node)
-                
-                self.events.emit("node.patched", {
-                    "id": node_id,
-                    "patch": pending["patch"],
-                    "by": self.agent_type,
-                    "reasoning": pending.get("reasoning", "")
-                }, node_id=node_id)
-                
-                # Check impact and mark downstream stale
-                impact = self.impact.find_impacted(node_id)
-                if impact.get("direct") or impact.get("transitive"):
-                    modified = self.impact.mark_stale(impact)
-                    for stale_id in modified:
-                        stale_node = self.repo.load(stale_id)
-                        if stale_node:
-                            self.repo.save(stale_node)
-                
                 results.append({
                     "node_id": node_id,
                     "status": "committed",
-                    "new_rev": new_node["rev"],
-                    "impacted_nodes": len(impact.get("direct", [])) + len(impact.get("transitive", []))
+                    "new_rev": res["new_rev"],
+                    "impacted_nodes": len(res["stale_propagated"]),
                 })
-                
-            except Exception as e:
-                results.append({"node_id": node_id, "error": str(e)})
-        
+            except CommitError as e:
+                results.append({"node_id": node_id, "error": e.message,
+                                "http_status": e.status_code})
         self.pending_patches.clear()
         return results
-    
+
     def discard_pending(self) -> int:
         """Discard all pending patches."""
         count = len(self.pending_patches)

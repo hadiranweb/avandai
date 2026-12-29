@@ -44,7 +44,8 @@ class ScopedChatEngineV2:
                  session_manager: SessionManager = None,
                  llm_provider: LLMProvider = None,
                  sessions_dir: str = None,
-                 max_iterations: int = 10):
+                 max_iterations: int = 10,
+                 commit_pipeline=None):
         """
         Initialize the chat engine.
         
@@ -73,7 +74,14 @@ class ScopedChatEngineV2:
         self.manifest_builder = manifest_builder
         self.registry = type_registry
         self.max_iterations = max_iterations
-        
+
+        # Single write path (T2): all commits go through the commit pipeline.
+        if commit_pipeline is None:
+            from ..engine.commit_pipeline import CommitPipeline
+            commit_pipeline = CommitPipeline(repo=repo, patch_engine=patch_engine,
+                                             rbac=rbac, locking=locking, events=event_bus)
+        self.commit_pipeline = commit_pipeline
+
         # Auto-create components
         self.agent_router = agent_router or AgentRouter(
             str(Path(__file__).parent.parent.parent / "assets" / "type_registry.json")
@@ -330,52 +338,34 @@ class ScopedChatEngineV2:
         Returns:
             List of commit results
         """
+
+        from ..engine.commit_pipeline import CommitError
         session = self.session_manager.get_session(session_id)
         if not session:
             return [{"error": f"Session '{session_id}' not found"}]
-        
+
         results = []
-        
         for pending in session.pending_patches:
-            node = self.repo.load(pending.node_id)
-            if not node:
-                results.append({"node_id": pending.node_id, "error": "node not found"})
-                continue
-            
             try:
-                new_node = self.patch_engine.apply_and_validate(
-                    node, pending.patch, pending.agent_type
+                res = self.commit_pipeline.commit(
+                    node_id=pending.node_id,
+                    patch=pending.patch,
+                    agent_type=pending.agent_type,
+                    reasoning=pending.reasoning,
                 )
-                self.repo.save(new_node)
-                
-                self.events.emit("node.patched", {
-                    "id": pending.node_id,
-                    "patch": pending.patch,
-                    "by": pending.agent_type,
-                    "reasoning": pending.reasoning
-                }, node_id=pending.node_id)
-                
-                # Mark downstream stale
-                impact = self.impact.find_impacted(pending.node_id)
-                modified = self.impact.mark_stale(impact)
-                for stale_id in modified:
-                    stale_node = self.repo.load(stale_id)
-                    if stale_node:
-                        self.repo.save(stale_node)
-                
                 results.append({
                     "node_id": pending.node_id,
                     "status": "committed",
-                    "new_rev": new_node["rev"],
-                    "impacted": len(modified)
+                    "new_rev": res["new_rev"],
+                    "impacted": len(res["stale_propagated"]),
                 })
-                
-            except Exception as e:
-                results.append({"node_id": pending.node_id, "error": str(e)})
-        
+            except CommitError as e:
+                results.append({"node_id": pending.node_id, "error": e.message,
+                                "http_status": e.status_code})
+
         # Clear pending patches
         self.session_manager.clear_pending_patches(session_id)
-        
+
         return results
     
     def discard_all(self, session_id: str) -> int:

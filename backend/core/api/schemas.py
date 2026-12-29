@@ -84,6 +84,9 @@ class PatchRequest(BaseModel):
     patch: list = Field(..., description="RFC 6902 patch operations")
     agent_type: str = Field(..., description="Agent type for write scope")
     reasoning: str = Field("", description="Why this change")
+    expected_rev: Optional[int] = Field(
+        None, description="If-Match rev for optimistic locking (409 on mismatch)"
+    )
 
 
 class StatusRequest(BaseModel):

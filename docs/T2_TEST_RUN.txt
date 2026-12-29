@@ -1,0 +1,21 @@
+### T2 FULL REGRESSION  2026-12-29T10:13:42Z
+--- test_core
+Results: 10 passed, 0 failed, 10 total
+✅ ALL TESTS GREEN
+--- test_p2_chat
+Results: 6 passed, 0 failed, 6 total
+✅ ALL P2 TESTS GREEN
+--- test_p3_llm
+Results: 8 passed, 0 failed, 8 total
+✅ ALL P3 TESTS GREEN
+--- test_p4_api
+Results: 7 passed, 0 failed, 7 total
+✅ ALL P4 TESTS GREEN
+--- test_t2_engine
+Scenarios: 14 passed, 0 failed, 14 total
+✅ ALL T2 TESTS GREEN
+--- validate_contracts
+   - 20 schemas exist
+   - 23 sample nodes validated
+   - 20 types covered by samples
+   - All nodes pass schema + registry validation

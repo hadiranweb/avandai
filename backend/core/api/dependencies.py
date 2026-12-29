@@ -11,6 +11,7 @@ from typing import Optional
 
 from ..store.file_repository import FileRepository
 from ..engine.patch_engine import PatchEngine
+from ..engine.commit_pipeline import CommitPipeline
 from ..engine.rbac import RBAC
 from ..engine.locking import LockingEngine
 from ..engine.manifest import build_manifest, rebuild_manifest
@@ -51,6 +52,16 @@ class AppContext:
         self.rbac = RBAC(self.type_registry)
         self.locking = LockingEngine()
         self.events = EventBus()
+
+        # Commit pipeline — the single mutation path (T2)
+        self.commit_pipeline = CommitPipeline(
+            repo=self.repo,
+            patch_engine=self.patch_engine,
+            rbac=self.rbac,
+            locking=self.locking,
+            events=self.events,
+            project_id=self.project_dir.name,
+        )
         
         # Chat components
         self.agent_router = AgentRouter(str(self.assets_dir / "type_registry.json"))
@@ -76,7 +87,8 @@ class AppContext:
             context_builder=self.context_builder,
             session_manager=self.session_manager,
             llm_provider=self.llm_provider,
-            sessions_dir=str(self.project_dir / "_runs" / "chat")
+            sessions_dir=str(self.project_dir / "_runs" / "chat"),
+            commit_pipeline=self.commit_pipeline,
         )
     
     def _load_json(self, path: Path) -> dict:
