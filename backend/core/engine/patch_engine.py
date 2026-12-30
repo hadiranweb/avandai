@@ -134,6 +134,22 @@ class PatchEngine:
         self.envelope_schema = envelope_schema
         self.type_schemas = type_schemas
 
+    def validate_node(self, node: dict) -> None:
+        """Envelope + per-type data schema validation. Raises ValueError."""
+        if self.envelope_schema:
+            validator = jsonschema.Draft202012Validator(self.envelope_schema)
+            errors = list(validator.iter_errors(node))
+            if errors:
+                msgs = [f"{'/'.join(str(p) for p in e.path)}: {e.message}" for e in errors[:5]]
+                raise ValueError(f"Envelope validation failed: {msgs}")
+        type_schema = self.type_schemas.get(node.get("type", ""))
+        if type_schema:
+            validator = jsonschema.Draft202012Validator(type_schema)
+            errors = list(validator.iter_errors(node.get("data", {})))
+            if errors:
+                msgs = [f"data.{'.'.join(str(p) for p in e.path)}: {e.message}" for e in errors[:5]]
+                raise ValueError(f"Data validation failed: {msgs}")
+
     def apply_and_validate(self, node: dict, patch: list[dict], agent_type: str = None) -> dict:
         """Apply patch and validate. Returns new node or raises ValueError."""
         node_type = node.get("type", "")
@@ -141,7 +157,7 @@ class PatchEngine:
         write_scope = type_def.get("write_scope", [])
 
         # 1. Check write scope
-        if write_scope and agent_type:
+        if write_scope and agent_type and agent_type != "user":
             violations = validate_write_scope(patch, write_scope)
             if violations:
                 raise ValueError(f"Write scope violations: {violations}")
@@ -162,7 +178,7 @@ class PatchEngine:
             validator = jsonschema.Draft202012Validator(self.envelope_schema)
             errors = list(validator.iter_errors(new_node))
             if errors:
-                msgs = [f"{e.path}: {e.message}" for e in errors[:5]]
+                msgs = [f"{'/'.join(str(p) for p in e.path)}: {e.message}" for e in errors[:5]]
                 raise ValueError(f"Envelope validation failed: {msgs}")
 
         # 4. Validate type data schema
@@ -171,7 +187,7 @@ class PatchEngine:
             validator = jsonschema.Draft202012Validator(type_schema)
             errors = list(validator.iter_errors(new_node.get("data", {})))
             if errors:
-                msgs = [f"data.{e.path}: {e.message}" for e in errors[:5]]
+                msgs = [f"data.{'.'.join(str(p) for p in e.path)}: {e.message}" for e in errors[:5]]
                 raise ValueError(f"Data validation failed: {msgs}")
 
         # 5. Increment rev

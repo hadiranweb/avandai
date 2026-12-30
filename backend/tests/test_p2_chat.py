@@ -44,7 +44,7 @@ schema_dir = Path("assets/schemas")
 for sf in schema_dir.glob("*.schema.json"):
     if sf.name != "envelope.schema.json":
         with open(sf) as f:
-            TYPE_SCHEMAS[sf.stem] = json.load(f)
+            TYPE_SCHEMAS[sf.name[: -len(".schema.json")]] = json.load(f)
 
 
 def make_node(id="TEST_01", type="character", data=None, status="draft", rev=0,
@@ -248,7 +248,7 @@ def test_scoped_tools():
         # Try writing to locked node
         result = tools.propose_patch(
             "CHR_01",
-            [{"op": "replace", "path": "/data/role", "value": "villain"}],
+            [{"op": "replace", "path": "/data/role", "value": "antagonist"}],
             reasoning="Should fail — locked"
         )
         assert "error" in result or result.get("applied") is False
@@ -306,7 +306,7 @@ def test_full_chat_flow():
         # Step 1: Propose a patch
         result = tools.propose_patch(
             "CHR_01",
-            [{"op": "replace", "path": "/data/role", "value": "antihero"}],
+            [{"op": "replace", "path": "/data/role", "value": "antagonist"}],
             reasoning="Character is morally gray, not purely good"
         )
         assert result["status"] == "pending"
@@ -314,7 +314,7 @@ def test_full_chat_flow():
         # Step 2: Validate before committing
         validation = tools.validate_patch(
             "CHR_01",
-            [{"op": "replace", "path": "/data/role", "value": "antihero"}]
+            [{"op": "replace", "path": "/data/role", "value": "antagonist"}]
         )
         assert validation["valid"] is True
         
@@ -325,7 +325,7 @@ def test_full_chat_flow():
         
         # Step 4: Verify saved
         node = repo.load("CHR_01")
-        assert node["data"]["role"] == "antihero"
+        assert node["data"]["role"] == "antagonist"
         assert node["rev"] == 1
         
         # Step 5: Check events

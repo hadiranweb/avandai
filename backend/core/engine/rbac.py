@@ -28,6 +28,10 @@ class RBAC:
         return "*" in read_scope or node_type in read_scope
 
     def can_write(self, agent_type: str, node_type: str) -> bool:
+        # The user is not bound to an agent write scope (T3 decision).
+        # Locks and approval are still enforced by check_locked().
+        if agent_type == "user":
+            return True
         agent_def = self.agents.get(agent_type, {})
         write_scope = agent_def.get("write", [])
         return node_type in write_scope

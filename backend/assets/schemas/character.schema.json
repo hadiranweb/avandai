@@ -2,14 +2,44 @@
   "$id": "character@1.0",
   "type": "object",
   "properties": {
-    "role": { "type": "string", "enum": ["protagonist", "antagonist", "supporting", "ensemble", "background"] },
-    "demographics": { "type": "string" },
-    "anatomy_proportions": { "type": "string" },
-    "personality_acting_notes": { "type": "string" },
-    "face_dna": { "type": "string", "description": "English. Prompt-ready face description." },
-    "hair_dna": { "type": "string", "description": "English. Prompt-ready hair description." },
-    "signature_marks": { "type": "string", "description": "English. Tattoos, scars, distinctive features." },
-    "seed": { "type": "integer", "description": "Generation seed for consistency." }
+    "role": {
+      "type": "string",
+      "enum": [
+        "protagonist",
+        "antagonist",
+        "supporting",
+        "ensemble",
+        "background"
+      ]
+    },
+    "demographics": {
+      "type": "string"
+    },
+    "anatomy_proportions": {
+      "type": "string"
+    },
+    "personality_acting_notes": {
+      "type": "string"
+    },
+    "face_dna": {
+      "type": "string",
+      "description": "English. Prompt-ready face description."
+    },
+    "hair_dna": {
+      "type": "string",
+      "description": "English. Prompt-ready hair description."
+    },
+    "signature_marks": {
+      "type": "string",
+      "description": "English. Tattoos, scars, distinctive features."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Generation seed for consistency."
+    },
+    "backstory": {
+      "type": "string"
+    }
   },
   "additionalProperties": false
 }

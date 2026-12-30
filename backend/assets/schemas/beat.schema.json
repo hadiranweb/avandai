@@ -1,11 +1,24 @@
 {
   "$id": "beat@1.0",
   "type": "object",
-  "required": ["order"],
+  "required": [
+    "order"
+  ],
   "properties": {
-    "order": { "type": "integer", "minimum": 1 },
-    "action": { "type": "string" },
-    "duration_sec": { "type": "number", "minimum": 0 }
+    "order": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "action": {
+      "type": "string"
+    },
+    "duration_sec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "description": {
+      "type": "string"
+    }
   },
   "additionalProperties": false
 }

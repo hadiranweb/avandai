@@ -1,0 +1,422 @@
+{
+  "input_sha": "b43e86b97277ac595c7f9d2046385353d926188bce20bf9b65c25447d5505538",
+  "prompt_version": "breakdown-extract@1",
+  "response": {
+    "beats": [
+      {
+        "data": {
+          "action": "کوچه‌ای باریک در شب بارانی",
+          "duration_sec": 4
+        },
+        "evidence": {
+          "action": "کوچه‌ای باریک در شب بارانی"
+        },
+        "key": "sc01_sh01_b01",
+        "shot": "sc01_sh01",
+        "summary": "کوچه‌ای باریک در شب بارانی",
+        "title": "باران در کوچه"
+      },
+      {
+        "data": {
+          "action": "نیما با صدای آرام می‌گوید",
+          "duration_sec": 4
+        },
+        "evidence": {
+          "action": "نیما با صدای آرام می‌گوید"
+        },
+        "key": "sc01_sh02_b01",
+        "shot": "sc01_sh02",
+        "summary": "نیما با صدای آرام می‌گوید",
+        "title": "نیما می‌گوید"
+      },
+      {
+        "data": {
+          "action": "از پشت سطل زباله بیرون می‌آید",
+          "duration_sec": 3
+        },
+        "evidence": {
+          "action": "از پشت سطل زباله بیرون می‌آید"
+        },
+        "key": "sc01_sh03_b01",
+        "shot": "sc01_sh03",
+        "summary": "مریم از پشت سطل زباله",
+        "title": "مریم ظاهر می‌شود"
+      },
+      {
+        "data": {
+          "action": "نیما پرونده‌ی خیس را روی میز می‌گذارد",
+          "duration_sec": 5
+        },
+        "evidence": {
+          "action": "نیما پرونده‌ی خیس را روی میز می‌گذارد"
+        },
+        "key": "sc02_sh01_b01",
+        "shot": "sc02_sh01",
+        "summary": "نیما پرونده را می‌گذارد",
+        "title": "پرونده روی میز"
+      },
+      {
+        "data": {
+          "action": "سرگرد پرونده را نگاه می‌کند",
+          "duration_sec": 4
+        },
+        "evidence": {},
+        "key": "sc02_sh02_b01",
+        "shot": "sc02_sh02",
+        "summary": "سرگرد پرونده را نگاه می‌کند",
+        "title": "سرگرد نگاه می‌کند"
+      },
+      {
+        "data": {
+          "action": "نیما خسته به میز تکیه می‌دهد",
+          "duration_sec": 3
+        },
+        "evidence": {},
+        "key": "sc02_sh03_b01",
+        "shot": "sc02_sh03",
+        "summary": "نیما خسته به میز تکیه می‌دهد",
+        "title": "نیما تکیه می‌دهد"
+      }
+    ],
+    "characters": [
+      {
+        "data": {
+          "anatomy_proportions": "معمولی، کمی خمیده",
+          "demographics": "مرد، ۴۰ ساله",
+          "face_dna": "چهره‌ی خسته با ریش کم‌پشت",
+          "hair_dna": "موی کوتاه و نامرتب",
+          "personality_acting_notes": "خسته، محتاط، آرام",
+          "role": "protagonist",
+          "seed": 101,
+          "signature_marks": "کت خاکستری کهنه‌ای"
+        },
+        "evidence": {
+          "demographics": "کارآگاه خسته‌ی ۴۰ ساله",
+          "signature_marks": "کت خاکستری کهنه‌ای"
+        },
+        "key": "nima",
+        "summary": "کارآگاه خسته‌ی ۴۰ ساله با کت خاکستری کهنه‌ای",
+        "title": "نیما"
+      },
+      {
+        "data": {
+          "anatomy_proportions": "قد متوسط",
+          "demographics": "زن، جوان",
+          "face_dna": "چهره‌ی جوان و نگران",
+          "hair_dna": "موی بلند زیر روسری",
+          "personality_acting_notes": "ترسیده، مبهم",
+          "role": "supporting",
+          "seed": 202,
+          "signature_marks": "روسری قرمز"
+        },
+        "evidence": {
+          "demographics": "شاهد جوان",
+          "signature_marks": "روسری قرمز"
+        },
+        "key": "maryam",
+        "summary": "شاهد جوان با روسری قرمز",
+        "title": "مریم"
+      },
+      {
+        "data": {
+          "anatomy_proportions": "تنومند",
+          "demographics": "مرد، میانسال",
+          "face_dna": "چهره‌ی جدی و خسته",
+          "hair_dna": "موی جوگندمی",
+          "personality_acting_notes": "جدی، عجول",
+          "role": "supporting",
+          "seed": 303,
+          "signature_marks": "یونیفرم"
+        },
+        "evidence": {
+          "demographics": "سرگرد"
+        },
+        "key": "sergeant",
+        "summary": "سرگرد کلانتری",
+        "title": "سرگرد"
+      }
+    ],
+    "environments": [
+      {
+        "data": {
+          "architecture_era": "معاصر",
+          "default_atmosphere": "مه‌آلود و سرد",
+          "hero_elements": "چراغ خیابان خیس",
+          "interior_exterior": "exterior",
+          "scale_reference": "دیوارهای بلند",
+          "season": "پاییز",
+          "spatial_layout": "کوچه‌ی باریک با سطل زباله",
+          "time_of_day": "شب",
+          "weather": "بارانی"
+        },
+        "evidence": {
+          "time_of_day": "در شب بارانی",
+          "weather": "شب بارانی"
+        },
+        "key": "alley",
+        "summary": "کوچه‌ای باریک، شب، باران",
+        "title": "کوچه‌ی بارانی"
+      },
+      {
+        "data": {
+          "architecture_era": "معاصر",
+          "default_atmosphere": "سرد و خاکستری",
+          "hero_elements": "لامپ مهتابی",
+          "interior_exterior": "interior",
+          "scale_reference": "میز و صندلی",
+          "season": "پاییز",
+          "spatial_layout": "اتاق کوچک با میز",
+          "time_of_day": "صبح"
+        },
+        "evidence": {
+          "default_atmosphere": "فضای دفتر کوچک و سرد است",
+          "hero_elements": "لامپ مهتابی",
+          "interior_exterior": "دفتر کلانتری",
+          "time_of_day": "صبح"
+        },
+        "key": "office",
+        "summary": "دفتر کوچک و سرد کلانتری، صبح",
+        "title": "دفتر کلانتری"
+      }
+    ],
+    "project": {
+      "data": {
+        "genre": "نوآر",
+        "logline": "یک کارآگاه خسته در شب بارانی، شاهدی که دروغ می‌گوید را پیدا می‌کند.",
+        "target_audience": "بزرگسال",
+        "total_duration_sec": 60
+      },
+      "evidence": {
+        "genre": "ژانر: نوآر",
+        "logline": "یک کارآگاه خسته در شب بارانی، شاهدی که دروغ می‌گوید را پیدا می‌کند.",
+        "target_audience": "مخاطب: بزرگسال",
+        "total_duration_sec": "مدت کل: ۶۰ ثانیه"
+      },
+      "summary": "یک کارآگاه خسته در شب بارانی، شاهدی که دروغ می‌گوید را پیدا می‌کند.",
+      "title": "باران روی کوچه‌ی شهریور"
+    },
+    "props": [
+      {
+        "data": {
+          "dimensions": "بزرگ، باز",
+          "narrative_importance": "تصویر کلیدی باران",
+          "owner_ref": "نیما"
+        },
+        "evidence": {},
+        "key": "umbrella",
+        "summary": "چتر سیاه نیما",
+        "title": "چتر سیاه"
+      },
+      {
+        "data": {
+          "dimensions": "کوچک",
+          "narrative_importance": "سرنخ اصلی",
+          "owner_ref": "کلانتری"
+        },
+        "evidence": {},
+        "key": "case",
+        "summary": "پرونده‌ی خیس روی میز کلانتری",
+        "title": "پرونده‌ی خیس"
+      }
+    ],
+    "scenes": [
+      {
+        "data": {
+          "emotional_beat": "تعلیق",
+          "estimated_duration_sec": 12,
+          "number": 1,
+          "summary": "کوچه‌ی بارانی، شب"
+        },
+        "environment": "alley",
+        "evidence": {
+          "number": "سکانس ۱",
+          "summary": "کوچه‌ی بارانی، شب"
+        },
+        "key": "sc01",
+        "summary": "کوچه‌ی بارانی، شب",
+        "title": "کوچه‌ی بارانی، شب"
+      },
+      {
+        "data": {
+          "emotional_beat": "فشار",
+          "estimated_duration_sec": 10,
+          "number": 2,
+          "summary": "دفتر کلانتری، صبح"
+        },
+        "environment": "office",
+        "evidence": {
+          "number": "سکانس ۲",
+          "summary": "دفتر کلانتری، صبح"
+        },
+        "key": "sc02",
+        "summary": "دفتر کلانتری، صبح",
+        "title": "دفتر کلانتری، صبح"
+      }
+    ],
+    "shots": [
+      {
+        "data": {
+          "angle": "eye_level",
+          "duration_sec": 4,
+          "first_frame_composition": "کوچه‌ی باریک با چتر در عمق میدان",
+          "lens": 35,
+          "movement": "static",
+          "music_cue": "پیانوی آهسته",
+          "sfx": [
+            "باران"
+          ],
+          "shot_size": "wide"
+        },
+        "evidence": {
+          "sfx": "شب بارانی"
+        },
+        "features": [
+          "nima",
+          "umbrella"
+        ],
+        "key": "sc01_sh01",
+        "located_in": "alley",
+        "scene": "sc01",
+        "summary": "نمای باز کوچه‌ی بارانی",
+        "title": "کوچه، نمای باز"
+      },
+      {
+        "data": {
+          "angle": "eye_level",
+          "dialogue": [
+            {
+              "line": "امشب هم باران تمام نمی‌شود.",
+              "speaker": "nima"
+            }
+          ],
+          "duration_sec": 4,
+          "first_frame_composition": "نیما زیر چتر، نور از پشت",
+          "lens": 50,
+          "movement": "static",
+          "shot_size": "medium_close"
+        },
+        "evidence": {
+          "dialogue": "امشب هم باران تمام نمی‌شود."
+        },
+        "features": [
+          "nima"
+        ],
+        "key": "sc01_sh02",
+        "located_in": "alley",
+        "scene": "sc01",
+        "summary": "نیما با صدای آرام",
+        "title": "نیما، نمای نزدیک"
+      },
+      {
+        "data": {
+          "angle": "low",
+          "dialogue": [
+            {
+              "line": "من چیزی ندیده‌ام، آقای کارآگاه.",
+              "speaker": "maryam"
+            }
+          ],
+          "duration_sec": 3,
+          "first_frame_composition": "چهره‌ی مریم با روسری قرمز",
+          "lens": 85,
+          "movement": "static",
+          "shot_size": "close_up"
+        },
+        "evidence": {
+          "dialogue": "من چیزی ندیده‌ام، آقای کارآگاه."
+        },
+        "features": [
+          "maryam"
+        ],
+        "key": "sc01_sh03",
+        "located_in": "alley",
+        "scene": "sc01",
+        "summary": "مریم از پشت سطل زباله",
+        "title": "مریم، نمای نزدیک"
+      },
+      {
+        "data": {
+          "angle": "high",
+          "duration_sec": 5,
+          "first_frame_composition": "میز با پرونده‌ی خیس و نیما",
+          "lens": 24,
+          "movement": "dolly_in",
+          "sfx": [
+            "وزوز لامپ"
+          ],
+          "shot_size": "wide"
+        },
+        "evidence": {
+          "first_frame_composition": "فضای دفتر کوچک و سرد است",
+          "sfx": "لامپ مهتابی وزوز می‌کند"
+        },
+        "features": [
+          "nima",
+          "case"
+        ],
+        "key": "sc02_sh01",
+        "located_in": "office",
+        "scene": "sc02",
+        "summary": "نیما و پرونده روی میز",
+        "title": "دفتر، نمای باز"
+      },
+      {
+        "data": {
+          "angle": "eye_level",
+          "dialogue": [
+            {
+              "line": "تو باید این پرونده را تا فردا ببندی.",
+              "speaker": "sergeant"
+            }
+          ],
+          "duration_sec": 4,
+          "first_frame_composition": "سرگرد پشت میز",
+          "lens": 50,
+          "movement": "static",
+          "shot_size": "medium"
+        },
+        "evidence": {
+          "dialogue": "تو باید این پرونده را تا فردا ببندی."
+        },
+        "features": [
+          "sergeant"
+        ],
+        "key": "sc02_sh02",
+        "located_in": "office",
+        "scene": "sc02",
+        "summary": "سرگرد پرونده را می‌دهد",
+        "title": "سرگرد، نمای متوسط"
+      },
+      {
+        "data": {
+          "angle": "eye_level",
+          "dialogue": [
+            {
+              "line": "هنوز یک شاهد دارم که دروغ می‌گوید.",
+              "speaker": "nima"
+            }
+          ],
+          "duration_sec": 3,
+          "first_frame_composition": "نیما خسته، نگاه به پایین",
+          "lens": 85,
+          "movement": "static",
+          "shot_size": "close_up"
+        },
+        "evidence": {
+          "dialogue": "هنوز یک شاهد دارم که دروغ می‌گوید."
+        },
+        "features": [
+          "nima"
+        ],
+        "key": "sc02_sh03",
+        "located_in": "office",
+        "scene": "sc02",
+        "summary": "نیما درباره‌ی شاهد",
+        "title": "نیما، نمای نزدیک، شاهد"
+      }
+    ]
+  },
+  "source": {
+    "scenario": "base"
+  }
+}

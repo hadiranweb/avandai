@@ -10,6 +10,8 @@ from pathlib import Path
 from typing import Optional
 
 from ..store.file_repository import FileRepository
+from ..store.postgres_repository import PostgresRepository
+import os as _os
 from ..engine.patch_engine import PatchEngine
 from ..engine.commit_pipeline import CommitPipeline
 from ..engine.rbac import RBAC
@@ -30,13 +32,16 @@ class AppContext:
     Created once at startup, shared across all routes.
     """
     
-    def __init__(self, project_dir: str, assets_dir: str = None):
+    def __init__(self, project_dir: str, assets_dir: str = None,
+                 backend: str = None, dsn: str = None):
         """
         Initialize app context.
         
         Args:
             project_dir: Path to the project directory (contains .node.json files)
             assets_dir: Path to assets directory (defaults to graph-core/assets)
+            backend: 'postgres' (primary, default) or 'file'. Env AVANDAI_REPO_BACKEND overrides the default.
+            dsn: Postgres DSN (env AVANDAI_DATABASE_URL when omitted)
         """
         self.project_dir = Path(project_dir)
         self.assets_dir = Path(assets_dir) if assets_dir else Path(__file__).parent.parent.parent / "assets"
@@ -47,7 +52,15 @@ class AppContext:
         self.type_schemas = self._load_type_schemas()
         
         # Core engines
-        self.repo = FileRepository(str(self.project_dir))
+        backend = (backend or _os.environ.get("AVANDAI_REPO_BACKEND", "postgres")).lower()
+        if backend == "postgres":
+            # project_id = project directory name, so one Postgres database holds many projects
+            self.repo = PostgresRepository(dsn=dsn, project_id=self.project_dir.name)
+        elif backend == "file":
+            self.repo = FileRepository(str(self.project_dir))
+        else:
+            raise ValueError(f"unknown repository backend: {backend!r}")
+        self.backend = backend
         self.patch_engine = PatchEngine(self.type_registry, self.envelope_schema, self.type_schemas)
         self.rbac = RBAC(self.type_registry)
         self.locking = LockingEngine()
@@ -103,7 +116,7 @@ class AppContext:
         if schema_dir.exists():
             for sf in schema_dir.glob("*.schema.json"):
                 if sf.name != "envelope.schema.json":
-                    schemas[sf.stem] = self._load_json(sf)
+                    schemas[sf.name[: -len(".schema.json")]] = self._load_json(sf)
         return schemas
     
     def rebuild_impact(self):

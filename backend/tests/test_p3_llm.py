@@ -48,7 +48,7 @@ schema_dir = Path("assets/schemas")
 for sf in schema_dir.glob("*.schema.json"):
     if sf.name != "envelope.schema.json":
         with open(sf) as f:
-            TYPE_SCHEMAS[sf.stem] = json.load(f)
+            TYPE_SCHEMAS[sf.name[: -len(".schema.json")]] = json.load(f)
 
 
 def make_node(id="TEST_01", type="character", data=None, status="draft", rev=0,
@@ -255,7 +255,7 @@ def test_session_manager():
         manager.add_pending_patch(
             session.session_id,
             node_id="CHR_01",
-            patch=[{"op": "replace", "path": "/data/role", "value": "antihero"}],
+            patch=[{"op": "replace", "path": "/data/role", "value": "antagonist"}],
             reasoning="Character arc",
             agent_type="character_designer"
         )
@@ -472,7 +472,7 @@ def test_commit_via_v2():
         engine.session_manager.add_pending_patch(
             session.session_id,
             node_id="CHR_01",
-            patch=[{"op": "replace", "path": "/data/role", "value": "antihero"}],
+            patch=[{"op": "replace", "path": "/data/role", "value": "antagonist"}],
             reasoning="Morally gray character",
             agent_type="character_designer"
         )
@@ -485,7 +485,7 @@ def test_commit_via_v2():
         
         # Verify saved
         node = repo.load("CHR_01")
-        assert node["data"]["role"] == "antihero"
+        assert node["data"]["role"] == "antagonist"
         
         # Pending patches cleared
         session = engine.session_manager.get_session(session.session_id)

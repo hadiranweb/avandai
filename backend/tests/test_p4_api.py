@@ -50,7 +50,7 @@ schema_dir = Path("assets/schemas")
 for sf in schema_dir.glob("*.schema.json"):
     if sf.name != "envelope.schema.json":
         with open(sf) as f:
-            TYPE_SCHEMAS[sf.stem] = json.load(f)
+            TYPE_SCHEMAS[sf.name[: -len(".schema.json")]] = json.load(f)
 
 
 def make_node(id="TEST_01", type="character", data=None, status="draft", rev=0,
@@ -113,7 +113,8 @@ def test_app_creation():
     try:
         ctx = AppContext(
             project_dir=tmpdir,
-            assets_dir=str(Path("assets"))
+            assets_dir=str(Path("assets")),
+            backend="file"
         )
         ctx.llm_provider = mock_llm
         ctx.chat_engine.llm = mock_llm
@@ -149,7 +150,7 @@ def test_app_creation():
 def test_node_endpoints():
     tmpdir, repo, mock_llm = setup_test_project()
     try:
-        ctx = AppContext(project_dir=tmpdir, assets_dir=str(Path("assets")))
+        ctx = AppContext(project_dir=tmpdir, assets_dir=str(Path("assets")), backend="file")
         ctx.llm_provider = mock_llm
         ctx.chat_engine.llm = mock_llm
         set_context(ctx)
@@ -193,7 +194,7 @@ def test_node_endpoints():
 def test_chat_endpoints():
     tmpdir, repo, mock_llm = setup_test_project()
     try:
-        ctx = AppContext(project_dir=tmpdir, assets_dir=str(Path("assets")))
+        ctx = AppContext(project_dir=tmpdir, assets_dir=str(Path("assets")), backend="file")
         ctx.llm_provider = mock_llm
         ctx.chat_engine.llm = mock_llm
         set_context(ctx)
@@ -241,7 +242,7 @@ def test_chat_endpoints():
 def test_manifest_endpoints():
     tmpdir, repo, mock_llm = setup_test_project()
     try:
-        ctx = AppContext(project_dir=tmpdir, assets_dir=str(Path("assets")))
+        ctx = AppContext(project_dir=tmpdir, assets_dir=str(Path("assets")), backend="file")
         ctx.llm_provider = mock_llm
         ctx.chat_engine.llm = mock_llm
         set_context(ctx)
@@ -284,7 +285,7 @@ def test_manifest_endpoints():
 def test_event_endpoints():
     tmpdir, repo, mock_llm = setup_test_project()
     try:
-        ctx = AppContext(project_dir=tmpdir, assets_dir=str(Path("assets")))
+        ctx = AppContext(project_dir=tmpdir, assets_dir=str(Path("assets")), backend="file")
         ctx.llm_provider = mock_llm
         ctx.chat_engine.llm = mock_llm
         set_context(ctx)
@@ -326,7 +327,7 @@ def test_event_endpoints():
 def test_patch_status_endpoints():
     tmpdir, repo, mock_llm = setup_test_project()
     try:
-        ctx = AppContext(project_dir=tmpdir, assets_dir=str(Path("assets")))
+        ctx = AppContext(project_dir=tmpdir, assets_dir=str(Path("assets")), backend="file")
         ctx.llm_provider = mock_llm
         ctx.chat_engine.llm = mock_llm
         set_context(ctx)
@@ -336,7 +337,7 @@ def test_patch_status_endpoints():
         
         # Apply patch
         response = client.post("/api/nodes/CHR_01/patch", json={
-            "patch": [{"op": "replace", "path": "/data/role", "value": "antihero"}],
+            "patch": [{"op": "replace", "path": "/data/role", "value": "antagonist"}],
             "agent_type": "character_designer",
             "reasoning": "Morally gray character"
         })
@@ -347,7 +348,7 @@ def test_patch_status_endpoints():
         
         # Verify change
         response = client.get("/api/nodes/CHR_01")
-        assert response.json()["data"]["role"] == "antihero"
+        assert response.json()["data"]["role"] == "antagonist"
         
         # Change status
         response = client.post("/api/nodes/CHR_01/status", json={
@@ -369,7 +370,7 @@ def test_patch_status_endpoints():
 def test_commit_discard():
     tmpdir, repo, mock_llm = setup_test_project()
     try:
-        ctx = AppContext(project_dir=tmpdir, assets_dir=str(Path("assets")))
+        ctx = AppContext(project_dir=tmpdir, assets_dir=str(Path("assets")), backend="file")
         ctx.llm_provider = mock_llm
         ctx.chat_engine.llm = mock_llm
         set_context(ctx)
@@ -382,7 +383,7 @@ def test_commit_discard():
         ctx.session_manager.add_pending_patch(
             session.session_id,
             node_id="CHR_01",
-            patch=[{"op": "replace", "path": "/data/role", "value": "villain"}],
+            patch=[{"op": "replace", "path": "/data/role", "value": "antagonist"}],
             reasoning="Plot twist",
             agent_type="character_designer"
         )
@@ -396,13 +397,13 @@ def test_commit_discard():
         
         # Verify change
         node = repo.load("CHR_01")
-        assert node["data"]["role"] == "villain"
+        assert node["data"]["role"] == "antagonist"
         
         # Add another pending patch
         ctx.session_manager.add_pending_patch(
             session.session_id,
             node_id="CHR_01",
-            patch=[{"op": "replace", "path": "/data/role", "value": "hero"}],
+            patch=[{"op": "replace", "path": "/data/role", "value": "protagonist"}],
             reasoning="Never mind",
             agent_type="character_designer"
         )

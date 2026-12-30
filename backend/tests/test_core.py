@@ -38,7 +38,7 @@ TYPE_SCHEMAS = {}
 schema_dir = Path("assets/schemas")
 for sf in schema_dir.glob("*.schema.json"):
     if sf.name != "envelope.schema.json":
-        TYPE_SCHEMAS[sf.stem] = load_json(str(sf))
+        TYPE_SCHEMAS[sf.name[: -len(".schema.json")]] = load_json(str(sf))
 
 
 def make_node(id="TEST_01", type="character", data=None, status="draft", rev=0,
@@ -125,7 +125,7 @@ def test_patch_engine():
 
     # Write scope validation
     violations = validate_write_scope(
-        [{"op": "replace", "path": "/data/role", "value": "x"}],
+        [{"op": "replace", "path": "/data/role", "value": "background"}],
         ["/title", "/data/role"]
     )
     assert len(violations) == 0

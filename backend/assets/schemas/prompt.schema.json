@@ -1,31 +1,108 @@
 {
   "$id": "prompt@1.0",
   "type": "object",
-  "required": ["prompt_type", "current_version"],
+  "required": [
+    "prompt_type",
+    "current_version"
+  ],
   "properties": {
-    "prompt_type": { "type": "string", "enum": ["image", "audio", "video", "assembly"] },
-    "current_version": { "type": "integer", "minimum": 1 },
+    "prompt_type": {
+      "type": "string",
+      "enum": [
+        "image",
+        "audio",
+        "video",
+        "assembly"
+      ]
+    },
+    "current_version": {
+      "type": "integer",
+      "minimum": 1
+    },
     "versions": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["v", "text", "origin", "status"],
+        "required": [
+          "v",
+          "text",
+          "origin",
+          "status"
+        ],
         "properties": {
-          "v": { "type": "integer" },
-          "text": { "type": "string" },
-          "origin": { "type": "string", "enum": ["llm", "llm_revision", "user"] },
-          "parent_version": { "type": ["integer", "null"] },
-          "amendment_note": { "type": ["string", "null"] },
-          "status": { "type": "string", "enum": ["draft", "pending_review", "approved", "rejected", "superseded"] },
-          "review_note": { "type": ["string", "null"] }
+          "v": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "llm",
+              "llm_revision",
+              "user"
+            ]
+          },
+          "parent_version": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "amendment_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "pending_review",
+              "approved",
+              "rejected",
+              "superseded"
+            ]
+          },
+          "review_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         },
         "additionalProperties": false
       }
     },
-    "target_model_provider": { "type": "string" },
-    "target_model_name": { "type": "string" },
-    "target_model_params": { "type": "object" },
-    "selected_asset_id": { "type": ["string", "null"] }
+    "target_model_provider": {
+      "type": "string"
+    },
+    "target_model_name": {
+      "type": "string"
+    },
+    "target_model_params": {
+      "type": "object"
+    },
+    "selected_asset_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prompt_text": {
+      "type": "string"
+    },
+    "negative_prompt": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "parameters": {
+      "type": "object"
+    }
   },
   "additionalProperties": false
 }

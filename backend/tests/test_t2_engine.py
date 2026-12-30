@@ -41,7 +41,7 @@ ENVELOPE = json.loads((ASSETS / "schemas" / "envelope.schema.json").read_text(en
 TYPE_SCHEMAS = {}
 for sf in (ASSETS / "schemas").glob("*.schema.json"):
     if sf.name != "envelope.schema.json":
-        TYPE_SCHEMAS[sf.stem] = json.loads(sf.read_text(encoding="utf-8"))
+        TYPE_SCHEMAS[sf.name[: -len(".schema.json")]] = json.loads(sf.read_text(encoding="utf-8"))
 
 
 # ---------------------------------------------------------------- helpers
@@ -167,7 +167,7 @@ def scenario_forbidden_path(be):
 
     # Wrong agent for node type -> RBAC 403
     try:
-        eng.commit("CHR", [{"op": "replace", "path": "/data/role", "value": "x"}],
+        eng.commit("CHR", [{"op": "replace", "path": "/data/role", "value": "background"}],
                    agent_type="shot_designer", expected_rev=0)
         raise AssertionError("wrong agent was allowed")
     except CommitError as e:
@@ -184,17 +184,17 @@ def scenario_rev_conflict(be):
     """Stale If-Match rev -> 409, nothing written."""
     seed_graph(be.repo)
     eng = make_engine(be.repo, "t2")
-    eng.commit("CHR", [{"op": "replace", "path": "/data/role", "value": "a"}],
+    eng.commit("CHR", [{"op": "replace", "path": "/data/role", "value": "supporting"}],
                agent_type="character_designer", expected_rev=0)  # rev -> 1
     try:
-        eng.commit("CHR", [{"op": "replace", "path": "/data/role", "value": "b"}],
+        eng.commit("CHR", [{"op": "replace", "path": "/data/role", "value": "ensemble"}],
                    agent_type="character_designer", expected_rev=0)  # stale
         raise AssertionError("rev conflict not detected")
     except CommitError as e:
         assert e.status_code == 409, e.status_code
     node = be.repo.load("CHR")
     assert node["rev"] == 1
-    assert node["data"]["role"] == "a", "conflicting write leaked to storage"
+    assert node["data"]["role"] == "supporting", "conflicting write leaked to storage"
 
 
 def scenario_locked_node(be):
@@ -202,7 +202,7 @@ def scenario_locked_node(be):
     seed_graph(be.repo)
     eng = make_engine(be.repo, "t2")
     try:
-        eng.commit("LCK", [{"op": "replace", "path": "/data/role", "value": "hero"}],
+        eng.commit("LCK", [{"op": "replace", "path": "/data/role", "value": "protagonist"}],
                    agent_type="character_designer", expected_rev=0)
         raise AssertionError("locked node was modified")
     except CommitError as e:
@@ -215,7 +215,7 @@ def scenario_locked_node(be):
                          data={"role": "x"})
     be.repo.save(approved)
     try:
-        eng.commit("CHR_APP", [{"op": "replace", "path": "/data/role", "value": "y"}],
+        eng.commit("CHR_APP", [{"op": "replace", "path": "/data/role", "value": "supporting"}],
                    agent_type="character_designer", expected_rev=0)
         raise AssertionError("approved node was modified by agent")
     except CommitError as e:
@@ -295,7 +295,7 @@ def scenario_stale_cascade(be):
     seed_graph(be.repo)
     eng = make_engine(be.repo, "t2")
     res = eng.commit("PAL", [{"op": "replace", "path": "/data/global_palette",
-                              "value": ["#001122"]}],
+                              "value": [{"hex": "#001122", "name": "Night", "role": "60"}]}],
                      agent_type="color_designer", expected_rev=0)
 
     assert res["stale_propagated"] == ["CHR", "SH01"], res["stale_propagated"]
@@ -324,7 +324,7 @@ def scenario_stale_cascade(be):
 def scenario_event_emitted(be):
     seed_graph(be.repo)
     eng = make_engine(be.repo, "t2")
-    eng.commit("CHR", [{"op": "replace", "path": "/data/role", "value": "z"}],
+    eng.commit("CHR", [{"op": "replace", "path": "/data/role", "value": "ensemble"}],
                agent_type="character_designer", expected_rev=0, reasoning="test")
     evs = eng.events.get_events(event_type="node.patched")
     assert len(evs) == 1
@@ -339,7 +339,7 @@ def scenario_atomic_failure_no_partial_write(be):
     eng = make_engine(be.repo, "t2")
     try:
         eng.commit("CHR", [
-            {"op": "replace", "path": "/data/role", "value": "ok"},
+            {"op": "replace", "path": "/data/role", "value": "protagonist"},
             {"op": "replace", "path": "/data/shot_size", "value": "bad"},  # forbidden
         ], agent_type="character_designer", expected_rev=0)
         raise AssertionError("should have failed")
@@ -388,15 +388,15 @@ def scenario_chat_tools_use_pipeline(be):
         agent_type="character_designer", focused_node_id="CHR",
     )
     tools.pending_patches.append({"node_id": "CHR",
-        "patch": [{"op": "replace", "path": "/data/role", "value": "pending-ok"}],
+        "patch": [{"op": "replace", "path": "/data/role", "value": "protagonist"}],
         "reasoning": "t"})
     tools.pending_patches.append({"node_id": "LCK",
-        "patch": [{"op": "replace", "path": "/data/role", "value": "nope"}],
+        "patch": [{"op": "replace", "path": "/data/role", "value": "background"}],
         "reasoning": "t"})
     res = tools.commit_pending()
     assert res[0]["status"] == "committed" and res[0]["new_rev"] == 1, res
     assert res[1].get("http_status") == 403, res
-    assert be.repo.load("CHR")["data"]["role"] == "pending-ok"
+    assert be.repo.load("CHR")["data"]["role"] == "protagonist"
     assert be.repo.load("LCK")["data"]["role"] == "background"
     assert tools.pending_patches == []
     assert len(tools.events.get_events(event_type="node.patched")) == 1
@@ -445,22 +445,22 @@ def test_api_status_codes():
     try:
         repo = FileRepository(tmp)
         seed_graph(repo)
-        ctx = AppContext(tmp)
+        ctx = AppContext(tmp, backend="file")
         client = TestClient(create_app(ctx=ctx))
 
         r = client.post("/api/nodes/CHR/patch", json={
-            "patch": [{"op": "replace", "path": "/data/role", "value": "a"}],
+            "patch": [{"op": "replace", "path": "/data/role", "value": "supporting"}],
             "agent_type": "character_designer", "expected_rev": 0})
         assert r.status_code == 200, (r.status_code, r.text)
         assert r.json()["new_rev"] == 1
 
         r = client.post("/api/nodes/CHR/patch", json={
-            "patch": [{"op": "replace", "path": "/data/role", "value": "b"}],
+            "patch": [{"op": "replace", "path": "/data/role", "value": "ensemble"}],
             "agent_type": "character_designer", "expected_rev": 0})
         assert r.status_code == 409, (r.status_code, r.text)
 
         r = client.post("/api/nodes/LCK/patch", json={
-            "patch": [{"op": "replace", "path": "/data/role", "value": "b"}],
+            "patch": [{"op": "replace", "path": "/data/role", "value": "ensemble"}],
             "agent_type": "character_designer", "expected_rev": 0})
         assert r.status_code == 403, (r.status_code, r.text)
 
