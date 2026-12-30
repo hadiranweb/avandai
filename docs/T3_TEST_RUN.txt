@@ -1,6 +1,5 @@
-# T3 regression run — 2026-12-30T12:43:49Z (UTC)
-# python: Python 3.13.18
-# AppContext default backend: postgres (HADDI_REPO_BACKEND unset)
+# haddi regression run (after the cleanup pass) — 2026-12-30T13:03:39Z (UTC)
+# Layer 1 gate. Env: HADDI_DATABASE_URL and HADDI_ENV unset (development DSN), no ANTHROPIC_API_KEY (MockProvider).
 
 ===== tests/test_core.py =====
 P1 Core Engine — Unit Tests
@@ -110,6 +109,7 @@ Scenarios: 14 passed, 0 failed, 14 total
 exit=0
 
 ===== tests/test_t3_breakdown.py =====
+
 == backend: file ==
   ✅ test_sample_script_builds_clean_graph
   ✅ test_inferred_and_ambiguous_tagging
@@ -127,7 +127,9 @@ exit=0
   ✅ test_appcontext_defaults_to_postgres
 ⚠️  No ANTHROPIC_API_KEY found. Using MockProvider.
   ✅ test_sample_loads_through_app_and_is_removable
-Scenarios [file]: 14 passed, 0 failed, 14 total
+  ✅ test_production_requires_database_url
+Scenarios [file]: 15 passed, 0 failed, 15 total
+
 == backend: postgres ==
   ✅ test_sample_script_builds_clean_graph
   ✅ test_inferred_and_ambiguous_tagging
@@ -145,11 +147,13 @@ Scenarios [file]: 14 passed, 0 failed, 14 total
   ✅ test_appcontext_defaults_to_postgres
 ⚠️  No ANTHROPIC_API_KEY found. Using MockProvider.
   ✅ test_sample_loads_through_app_and_is_removable
-Scenarios [postgres]: 14 passed, 0 failed, 14 total
-Results: 28 passed, 0 failed, 28 total
+  ✅ test_production_requires_database_url
+Scenarios [postgres]: 15 passed, 0 failed, 15 total
+
+Results: 30 passed, 0 failed, 30 total
 exit=0
 
-===== validate_contracts.py (repo root) =====
+===== validate_contracts.py =====
 ============================================================
 T1 CONTRACTS VALIDATION
 ============================================================
@@ -199,3 +203,12 @@ T1 CONTRACTS VALIDATION
    - 20 types covered by samples
    - All nodes pass schema + registry validation
 exit=0
+
+===== frontend: npm run build (tsc -b && vite build) =====
+────╯
+
+✓ built in 314ms
+exit=0
+
+===== API smoke (GET / and /api/manifest on :8000; /api/manifest via Vite proxy :5173) =====
+codes: 200 200 200

@@ -1,9 +1,9 @@
 # T3 Report — breakdown_graph (haddi-MVP-001 / haddi)
 
-Status: **implemented, Layer 1 green (28/28), NOT committed.** Waiting for user confirmation.
+Status: **implemented, Layer 1 green (30/30 = 15 scenarios × 2 backends). Committed (`135b1c5`, `89827fb`) and pushed to origin (via `0d1390c`, `bcf237f`). Cleanup pass applied (see "Cleanup pass"). Waiting for user confirmation.**
 
 User decisions received: (1) AppContext defaults to Postgres (D9, done). (2) Locked dependents become conflict items only, not stale flags (D7, confirmed). (3) Sample: keep it as an ordinary project loaded through the app's own pipeline, and make it removable (`purge`). It must not become a hard-wired default (see D1).
-Test output: `docs/T3_TEST_RUN.txt` (all seven suites, exit codes recorded).
+Test output: `docs/T3_TEST_RUN.txt` (all six suites plus `validate_contracts.py`, exit codes recorded; regenerated after the cleanup pass).
 
 ## Scope (from directive, T3 block)
 Graph + `sample_project` fixtures. LangGraph breakdown with a recorded/fake LLM. Deterministic
@@ -27,16 +27,17 @@ comparison. Layer 1 gating tests. Layer 2 live-LLM script (reported, not gating)
 | content vs flags: flag-only changes do not bump rev or updated_at | PASS | stale writes use `save_many(..., stamp=False)`; asserted in the update-character test and the locked-dependent test |
 | Fixture note: shot dialogue change → empty impact set | PASS | `test_update_dialogue_changes_exactly_one_shot` |
 | Fixture note: character change → exact set of linking shots become stale | PASS | `test_update_character_stale_set_is_exact` |
-| Postgres primary; canonical comparison on repository export | PASS | all 12 scenarios run on `file` and `postgres` backends via `export_canonical(repo)` |
+| Postgres primary; canonical comparison on repository export | PASS | all 15 scenarios run on `file` and `postgres` backends via `export_canonical(repo)` |
 | Sample is removable (loaded via app pipeline, then purged) | PASS | `test_sample_loads_through_app_and_is_removable` (file + postgres): 29 nodes loaded; after `purge()` nodes, pending meta and manifest are all gone |
-| AppContext default backend is Postgres | PASS | `test_appcontext_defaults_to_postgres` (runs once per backend loop; the backend parameter is not used by this test) |
-| Layer 1 gating (CI, deterministic) | PASS 28/28 (14 × 2 backends) | `docs/T3_TEST_RUN.txt` |
+| AppContext default backend is Postgres | PASS | `test_appcontext_defaults_to_postgres` (runs once per backend loop; the backend parameter is not used by this test, so the two runs are identical) |
+| Layer 1 gating (CI, deterministic) | PASS 30/30 (15 × 2 backends) | `docs/T3_TEST_RUN.txt` |
 | Layer 2 live-LLM eval | NOT RUN | `ANTHROPIC_API_KEY` is not set in this environment. Script exists (`backend/scripts/live_breakdown_eval.py`) and fails cleanly with exit 1 (verified). Not gating |
 
 ### Test output (T3 suite, copied from `docs/T3_TEST_RUN.txt`)
 
 ```
 ===== tests/test_t3_breakdown.py =====
+
 == backend: file ==
   ✅ test_sample_script_builds_clean_graph
   ✅ test_inferred_and_ambiguous_tagging
@@ -50,11 +51,34 @@ comparison. Layer 1 gating tests. Layer 2 live-LLM script (reported, not gating)
   ✅ test_reject_writes_nothing
   ✅ test_per_type_data_validation_is_enforced
   ✅ test_breakdown_is_a_langgraph_and_agents_do_not_write
-Scenarios [file]: 14 passed, 0 failed, 14 total
+⚠️  No ANTHROPIC_API_KEY found. Using MockProvider.
+  ✅ test_appcontext_defaults_to_postgres
+⚠️  No ANTHROPIC_API_KEY found. Using MockProvider.
+  ✅ test_sample_loads_through_app_and_is_removable
+  ✅ test_production_requires_database_url
+Scenarios [file]: 15 passed, 0 failed, 15 total
+
 == backend: postgres ==
-  (same 14 scenarios, all ✅; includes test_appcontext_defaults_to_postgres and test_sample_loads_through_app_and_is_removable)
-Scenarios [postgres]: 14 passed, 0 failed, 14 total
-Results: 28 passed, 0 failed, 28 total
+  ✅ test_sample_script_builds_clean_graph
+  ✅ test_inferred_and_ambiguous_tagging
+  ✅ test_determinism_two_runs_byte_identical
+  ✅ test_no_op_second_run
+  ✅ test_update_dialogue_changes_exactly_one_shot
+  ✅ test_update_character_stale_set_is_exact
+  ✅ test_locked_target_gets_conflict_not_write
+  ✅ test_locked_dependent_gets_conflict_not_stale
+  ✅ test_stale_rev_mismatch_is_409_and_writes_nothing
+  ✅ test_reject_writes_nothing
+  ✅ test_per_type_data_validation_is_enforced
+  ✅ test_breakdown_is_a_langgraph_and_agents_do_not_write
+⚠️  No ANTHROPIC_API_KEY found. Using MockProvider.
+  ✅ test_appcontext_defaults_to_postgres
+⚠️  No ANTHROPIC_API_KEY found. Using MockProvider.
+  ✅ test_sample_loads_through_app_and_is_removable
+  ✅ test_production_requires_database_url
+Scenarios [postgres]: 15 passed, 0 failed, 15 total
+
+Results: 30 passed, 0 failed, 30 total
 exit=0
 ```
 
@@ -67,12 +91,14 @@ exit=0
 | test_p3_llm | 8/8 |
 | test_p4_api | 7/7 |
 | test_t2_engine | 14/14 |
-| test_t3_breakdown (file + postgres) | 28/28 |
+| test_t3_breakdown (file + postgres) | 30/30 |
+| frontend `npm run build` (tsc + vite) | exit 0 |
+| API smoke: `GET /`, `/api/manifest` (via :8000 and Vite proxy :5173) | 200 |
 | validate_contracts.py | passed (20 types covered, all nodes pass) |
 
 ### Mutation checks (the tests must catch real faults)
 
-Run on a scratch copy, not the working tree:
+Run on a scratch copy, not the working tree, before the cleanup pass. The cleanup did not change the T3 logic, but these were not re-run:
 - **A.** Stale writes stamped (`updated_at` bumped on flag-only writes): 4 assertions fail (`test_update_character_stale_set_is_exact`, `test_locked_dependent_gets_conflict_not_stale`, both backends).
 - **B.** Lock check bypassed in `commit_batch`: `test_locked_target_gets_conflict_not_write` fails (both backends).
 
@@ -124,14 +150,25 @@ Added (untracked):
 - **D10. `base_rev` was already present.** The pending changes carry `base_rev` and `commit_batch` enforces it. It is tested by `test_stale_rev_mismatch_is_409_and_writes_nothing`. No separate change was needed.
 - **D11. Not done: `expected_rev` on the direct API** stays optional (open question c). Not yet asked of the user.
 - **D12. Layer 2 not executed.** No API key in this environment.
-- **D13. Stale duplicate package `backend/app/`.** It is tracked in git, is imported by nothing, and uses the old FileRepository wiring. The live app is `backend/core/api/`. I did not touch `backend/app/`. Proposal: delete it in a separate commit, after the user confirms.
+- **D13. Stale duplicate package `backend/app/`. Resolved in the cleanup pass.** It had no importer, script or test reference. It was removed, together with the unused duplicate `backend/prompts/` and top-level `schemas/`. Git history keeps them.
 - **D14. Existing suites pinned to the file backend.** `test_t2_engine.py` and `test_p4_api.py` seed files with `FileRepository` and then build `AppContext` on the same folder. Without `backend="file"` they would read Postgres and not see the seeded data. Their assertions are unchanged.
 
 ## Commit / push status
 
-- Committed locally: `135b1c5` ("feat(T3): breakdown_graph, sample fixtures, canonical export, Postgres default"), on top of `dfdee81`.
-- **Not pushed.** `git push origin main` failed with "could not read Username for 'https://github.com'": no GitHub credentials in this sandbox. The user must supply the token. It will be used only in the push command and never written to files or logs.
+- Committed: `135b1c5` (feat T3) and `89827fb` (docs status). Pushed to `origin/main` in `0d1390c` (rename) and later in `bcf237f` (directive ID, production DSN rule). The token is read from the token file in a one-off command and is never written to files or logs.
+
+## Cleanup pass (after the rename, before T4)
+
+Requested by the user: remove everything the rename made unused and prepare the repo for production. Each removal was checked for importers, scripts and tests first.
+
+- Removed: `backend/app/` (D13), `backend/prompts/` (exact duplicate of `backend/assets/prompts/`), top-level `schemas/` (exact duplicate of `backend/assets/type_registry.json`, plus an empty `{types}` folder), `backend/scripts/explode.py` and `assemble.py` (legacy converters, no references), `docs/RENAME_NOTES.md`, `docs/RENAME_TEST_RUN.txt`, the empty `ops/` folder, and the tracked runtime output `sample_project/test_samples/{_runs,_index,_views}` (regenerated by the app; now in `.gitignore`).
+- Moved in: the SPA from `/home/user/frontend` to `frontend/`. It was outside the repo, so GitHub did not have it. The copy was verified (`diff`) and the outside copy was removed. Template leftovers were removed (`App.css`, `src/assets/`, `public/icons.svg`).
+- Fixed so the production build passes: `npm run build` (`tsc -b && vite build`) failed with 6 type errors in the SPA. The previous check ran only `vite build`. The fix was type-only, plus one dead loop and one unused request removed. **Known gap (T6):** the UI still loads a fixed list of sample node ids because there is no node-list endpoint yet.
+- API changes: CORS is now explicit (`HADDI_CORS_ORIGINS`, default none; was `*` with credentials). The root endpoint no longer exposes the project path or the dev-phase table. New entry point `backend/server.py` (`HADDI_PROJECT_DIR`). `backend/requirements.txt` pinned to the tested versions; the unused `python-multipart` was removed. New `.env.example`. README rewritten.
+- Names: Persian display name **هادی** added to the SPA header, page title, OpenAPI title and root endpoint. `haddi` remains the code and identifier name. The audit file moved into `docs/haddi_AUDIT_T0.md`.
+- Left as is, on purpose: `schemas/envelope.schema.json` `$id` contains `graph-core`. It is a schema identifier, and changing it would change the contract. Historical text in `docs/T1_REPORT.md` and `docs/haddi_AUDIT_T0.md` keeps the old names as history.
+- Sample project removability: `test_sample_loads_through_app_and_is_removable` covers it on both backends (see the acceptance table).
 
 ## Next-task proposal (not started)
 
-After T3 is confirmed, T4 `scoped_chat_graph`. Still open before T4: D5/D6 (inferred-field definitions, `order/kind/uri` as explicit, the visual field list), D8 (layout), D11 (`expected_rev`), D13 (remove `backend/app/`?). Layer 2 can run once `ANTHROPIC_API_KEY` is available, and its results will be reported without gating.
+After T3 is confirmed, T4 `scoped_chat_graph`. Still open before T4: D5/D6 (inferred-field definitions, `order/kind/uri` as explicit, the visual field list), D8 (layout), D11 (`expected_rev`). Layer 2 can run once `ANTHROPIC_API_KEY` is available, and its results will be reported without gating.

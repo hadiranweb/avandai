@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --charcoal: #2C2C2C;
+  --olive: #556B2F;
+  --wheat: #C4956A;
+  --red: #8B2500;
+  --white: #F5F0EB;
+  --bg: #1a1a1a;
+  --panel: #242424;
+  --border: #3a3a3a;
+  --text: #e0ddd8;
+  --text-dim: #8a8580;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Clay modeling aesthetic */
+.clay-surface {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.clay-button {
+  background: var(--olive);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.clay-button:hover {
+  filter: brightness(1.15);
+}
+.clay-button.danger {
+  background: var(--red);
+}
+.clay-button.secondary {
+  background: var(--border);
+}
+
+/* React Flow custom styles */
+.react-flow__node {
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  font-size: 12px;
+}
+.react-flow__node-character { border-color: var(--wheat); }
+.react-flow__node-scene { border-color: var(--olive); }
+.react-flow__node-shot { border-color: #6B7B8D; }
+.react-flow__node-environment { border-color: #7B8B6F; }
+.react-flow__node-lighting { border-color: #D4A853; }
+.react-flow__node-project { border-color: var(--red); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* Chat */
+.chat-bubble-user {
+  background: var(--olive);
+  color: var(--white);
+  border-radius: 12px 12px 4px 12px;
+  padding: 8px 12px;
+  max-width: 85%;
+}
+.chat-bubble-assistant {
+  background: var(--border);
+  color: var(--text);
+  border-radius: 12px 12px 12px 4px;
+  padding: 8px 12px;
+  max-width: 85%;
+}
+
+/* Status badges */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-draft { background: #556B2F44; color: #8FBC5F; }
+.badge-in_review { background: #D4A85344; color: #D4A853; }
+.badge-approved { background: #2C6B2F44; color: #4CAF50; }
+.badge-locked { background: #8B250044; color: #CD5C5C; }

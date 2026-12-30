@@ -129,8 +129,8 @@ def test_app_creation():
         response = client.get("/")
         assert response.status_code == 200
         data = response.json()
-        assert data["name"] == "Production Graph API"
-        assert "P4" in data["phases"].values() or "✅" in str(data["phases"])
+        assert data["name"] == "haddi (هادی) API"
+        assert "phases" not in data  # dev-phase status is not exposed
         
         # Health check
         response = client.get("/health")

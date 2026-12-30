@@ -39,7 +39,7 @@ class AppContext:
         
         Args:
             project_dir: Path to the project directory (contains .node.json files)
-            assets_dir: Path to assets directory (defaults to graph-core/assets)
+            assets_dir: Path to assets directory (defaults to backend/assets)
             backend: 'postgres' (primary, default) or 'file'. Env HADDI_REPO_BACKEND overrides the default.
             dsn: Postgres DSN (env HADDI_DATABASE_URL when omitted)
         """

@@ -38,3 +38,9 @@ htmlcov/
 *.key
 *.pem
 credentials.json
+
+# haddi project runtime output (written inside project directories, never source)
+_runs/
+_index/
+_views/
+*.tsbuildinfo

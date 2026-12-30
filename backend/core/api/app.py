@@ -1,9 +1,11 @@
 """
-FastAPI Application — Production Graph API.
+FastAPI Application — haddi (هادی) API.
 
 Main entry point for the REST API.
 Combines all route modules and sets up middleware.
 """
+
+import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -36,21 +38,24 @@ def create_app(project_dir: str = None, assets_dir: str = None, ctx: 'AppContext
     
     # Create app
     app = FastAPI(
-        title="Production Graph API",
-        description="REST API for the Graph-of-JSON Production Platform",
+        title="haddi (هادی) API",
+        description="REST API of haddi, the Visual Content OS (fractal micro-document graph)",
         version="0.4.0",  # P4
         docs_url="/docs",
         redoc_url="/redoc"
     )
     
-    # CORS
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["*"],
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
+    # CORS: explicit origins only (HADDI_CORS_ORIGINS, comma-separated).
+    # Default is none: the SPA is served same-origin (Vite proxy in dev, reverse proxy in prod).
+    origins = [o.strip() for o in os.environ.get("HADDI_CORS_ORIGINS", "").split(",") if o.strip()]
+    if origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=origins,
+            allow_credentials=True,
+            allow_methods=["*"],
+            allow_headers=["*"],
+        )
     
     # Include routes
     app.include_router(chat_router)
@@ -62,15 +67,8 @@ def create_app(project_dir: str = None, assets_dir: str = None, ctx: 'AppContext
     @app.get("/")
     async def root():
         return {
-            "name": "Production Graph API",
+            "name": "haddi (هادی) API",
             "version": "0.4.0",
-            "phases": {
-                "P0": "Contracts & Validation ✅",
-                "P1": "Core Engine ✅",
-                "P2": "Scoped Chat ✅",
-                "P3": "LLM Integration ✅",
-                "P4": "API Layer ✅"
-            },
             "endpoints": {
                 "docs": "/docs",
                 "chat": "/api/chat/{node_id}",
@@ -82,7 +80,6 @@ def create_app(project_dir: str = None, assets_dir: str = None, ctx: 'AppContext
                 "events": "/api/events",
                 "events_stream": "/api/events/stream"
             },
-            "project_dir": str(ctx.project_dir),
             "llm_provider": ctx.llm_provider.name()
         }
     
