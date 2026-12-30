@@ -1,6 +1,6 @@
 # T3 regression run — 2026-12-30T12:43:49Z (UTC)
 # python: Python 3.13.18
-# AppContext default backend: postgres (AVANDAI_REPO_BACKEND unset)
+# AppContext default backend: postgres (HADDI_REPO_BACKEND unset)
 
 ===== tests/test_core.py =====
 P1 Core Engine — Unit Tests

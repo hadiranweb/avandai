@@ -11,7 +11,7 @@ Acceptance criteria:
 
 Every scenario runs against BOTH backends:
   - FileRepository      (always)
-  - PostgresRepository  (when AVANDAI_DATABASE_URL / default DSN is reachable)
+  - PostgresRepository  (when HADDI_DATABASE_URL / default DSN is reachable)
 """
 
 import json
@@ -113,7 +113,7 @@ def file_backend():
 
 def pg_backend():
     """Returns None if Postgres is unreachable."""
-    dsn = os.environ.get("AVANDAI_DATABASE_URL", DEFAULT_DSN)
+    dsn = os.environ.get("HADDI_DATABASE_URL", DEFAULT_DSN)
     project_id = f"t2test_{uuid.uuid4().hex[:10]}"
     try:
         repo = PostgresRepository(dsn=dsn, project_id=project_id)
@@ -123,8 +123,8 @@ def pg_backend():
 
     def cleanup():
         with repo._conn.cursor() as cur:
-            cur.execute("DELETE FROM avandai_nodes WHERE project_id = %s", (project_id,))
-            cur.execute("DELETE FROM avandai_manifest WHERE project_id = %s", (project_id,))
+            cur.execute("DELETE FROM haddi_nodes WHERE project_id = %s", (project_id,))
+            cur.execute("DELETE FROM haddi_manifest WHERE project_id = %s", (project_id,))
         repo.close()
 
     return Backend("postgres", repo, cleanup)

@@ -4,10 +4,10 @@ postgres_repository.py — Postgres-backed node storage (JSONB).
 Same interface as FileRepository. save_many() runs inside one transaction,
 so a batch commit is all-or-nothing.
 
-Tables (all prefixed avandai_):
-    avandai_nodes     (project_id, node_id, envelope JSONB, rev, updated_at)
-    avandai_manifest  (project_id, manifest JSONB, updated_at)
-    avandai_meta      (project_id, name, doc JSONB, updated_at)
+Tables (all prefixed haddi_):
+    haddi_nodes     (project_id, node_id, envelope JSONB, rev, updated_at)
+    haddi_manifest  (project_id, manifest JSONB, updated_at)
+    haddi_meta      (project_id, name, doc JSONB, updated_at)
 """
 
 import json
@@ -27,7 +27,7 @@ DEFAULT_DSN = "postgresql://postgres:postgres@localhost:5432/app_db"
 _META_NAME = re.compile(r"^[A-Za-z0-9_\-]+$")
 
 SCHEMA_SQL = """
-CREATE TABLE IF NOT EXISTS avandai_nodes (
+CREATE TABLE IF NOT EXISTS haddi_nodes (
     project_id  TEXT NOT NULL,
     node_id     TEXT NOT NULL,
     envelope    JSONB NOT NULL,
@@ -35,16 +35,16 @@ CREATE TABLE IF NOT EXISTS avandai_nodes (
     updated_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (project_id, node_id)
 );
-CREATE INDEX IF NOT EXISTS idx_avandai_nodes_project
-    ON avandai_nodes (project_id);
+CREATE INDEX IF NOT EXISTS idx_haddi_nodes_project
+    ON haddi_nodes (project_id);
 
-CREATE TABLE IF NOT EXISTS avandai_manifest (
+CREATE TABLE IF NOT EXISTS haddi_manifest (
     project_id  TEXT PRIMARY KEY,
     manifest    JSONB NOT NULL,
     updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE TABLE IF NOT EXISTS avandai_meta (
+CREATE TABLE IF NOT EXISTS haddi_meta (
     project_id  TEXT NOT NULL,
     name        TEXT NOT NULL,
     doc         JSONB NOT NULL,
@@ -63,7 +63,7 @@ class PostgresRepository:
 
     def __init__(self, dsn: str = None, project_id: str = "default",
                  clock: Optional[Callable[[], str]] = None):
-        self.dsn = dsn or os.environ.get("AVANDAI_DATABASE_URL", DEFAULT_DSN)
+        self.dsn = dsn or os.environ.get("HADDI_DATABASE_URL", DEFAULT_DSN)
         self.project_id = project_id
         self.clock: Callable[[], str] = clock or _utc_now_iso
         self._lock = threading.RLock()
@@ -81,14 +81,14 @@ class PostgresRepository:
     def exists(self, node_id: str) -> bool:
         with self._lock, self._conn.cursor() as cur:
             cur.execute(
-                "SELECT 1 AS x FROM avandai_nodes WHERE project_id = %s AND node_id = %s",
+                "SELECT 1 AS x FROM haddi_nodes WHERE project_id = %s AND node_id = %s",
                 (self.project_id, node_id))
             return cur.fetchone() is not None
 
     def load(self, node_id: str) -> Optional[dict]:
         with self._lock, self._conn.cursor() as cur:
             cur.execute(
-                "SELECT envelope FROM avandai_nodes WHERE project_id = %s AND node_id = %s",
+                "SELECT envelope FROM haddi_nodes WHERE project_id = %s AND node_id = %s",
                 (self.project_id, node_id))
             row = cur.fetchone()
             return row["envelope"] if row else None
@@ -96,21 +96,21 @@ class PostgresRepository:
     def scan_all(self) -> list[dict]:
         with self._lock, self._conn.cursor() as cur:
             cur.execute(
-                "SELECT envelope FROM avandai_nodes WHERE project_id = %s ORDER BY node_id",
+                "SELECT envelope FROM haddi_nodes WHERE project_id = %s ORDER BY node_id",
                 (self.project_id,))
             return [row["envelope"] for row in cur.fetchall()]
 
     def list_ids(self) -> list[str]:
         with self._lock, self._conn.cursor() as cur:
             cur.execute(
-                "SELECT node_id FROM avandai_nodes WHERE project_id = %s ORDER BY node_id",
+                "SELECT node_id FROM haddi_nodes WHERE project_id = %s ORDER BY node_id",
                 (self.project_id,))
             return [row["node_id"] for row in cur.fetchall()]
 
     def count(self) -> int:
         with self._lock, self._conn.cursor() as cur:
             cur.execute(
-                "SELECT count(*) AS n FROM avandai_nodes WHERE project_id = %s",
+                "SELECT count(*) AS n FROM haddi_nodes WHERE project_id = %s",
                 (self.project_id,))
             return cur.fetchone()["n"]
 
@@ -134,7 +134,7 @@ class PostgresRepository:
                     for node in prepared:
                         cur.execute(
                             """
-                            INSERT INTO avandai_nodes
+                            INSERT INTO haddi_nodes
                                 (project_id, node_id, envelope, rev, updated_at)
                             VALUES (%s, %s, %s::jsonb, %s, %s::timestamptz)
                             ON CONFLICT (project_id, node_id)
@@ -150,7 +150,7 @@ class PostgresRepository:
                         self._check_meta_name(name)
                         cur.execute(
                             """
-                            INSERT INTO avandai_meta (project_id, name, doc, updated_at)
+                            INSERT INTO haddi_meta (project_id, name, doc, updated_at)
                             VALUES (%s, %s, %s::jsonb, now())
                             ON CONFLICT (project_id, name)
                             DO UPDATE SET doc = EXCLUDED.doc, updated_at = now()
@@ -160,13 +160,13 @@ class PostgresRepository:
     def purge(self) -> None:
         """Remove this project completely: nodes, manifest and meta documents."""
         with psycopg.connect(self.dsn) as conn:
-            for table in ("avandai_nodes", "avandai_manifest", "avandai_meta"):
+            for table in ("haddi_nodes", "haddi_manifest", "haddi_meta"):
                 conn.execute(f"DELETE FROM {table} WHERE project_id = %s", (self.project_id,))
 
     def delete(self, node_id: str) -> bool:
         with self._lock, self._conn.cursor() as cur:
             cur.execute(
-                "DELETE FROM avandai_nodes WHERE project_id = %s AND node_id = %s",
+                "DELETE FROM haddi_nodes WHERE project_id = %s AND node_id = %s",
                 (self.project_id, node_id))
             return cur.rowcount > 0
 
@@ -181,7 +181,7 @@ class PostgresRepository:
         self._check_meta_name(name)
         with self._lock, self._conn.cursor() as cur:
             cur.execute(
-                "SELECT doc FROM avandai_meta WHERE project_id = %s AND name = %s",
+                "SELECT doc FROM haddi_meta WHERE project_id = %s AND name = %s",
                 (self.project_id, name))
             row = cur.fetchone()
             return row["doc"] if row else None
@@ -192,7 +192,7 @@ class PostgresRepository:
         with self._lock, self._conn.cursor() as cur:
             cur.execute(
                 """
-                INSERT INTO avandai_manifest (project_id, manifest, updated_at)
+                INSERT INTO haddi_manifest (project_id, manifest, updated_at)
                 VALUES (%s, %s::jsonb, now())
                 ON CONFLICT (project_id)
                 DO UPDATE SET manifest = EXCLUDED.manifest, updated_at = now()
@@ -202,7 +202,7 @@ class PostgresRepository:
     def load_manifest(self) -> Optional[dict]:
         with self._lock, self._conn.cursor() as cur:
             cur.execute(
-                "SELECT manifest FROM avandai_manifest WHERE project_id = %s",
+                "SELECT manifest FROM haddi_manifest WHERE project_id = %s",
                 (self.project_id,))
             row = cur.fetchone()
             return row["manifest"] if row else None

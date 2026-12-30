@@ -1,4 +1,4 @@
-# T3 Report — breakdown_graph (PARDEKHAN-MVP-001 / AVANDAI)
+# T3 Report — breakdown_graph (PARDEKHAN-MVP-001 / haddi)
 
 Status: **implemented, Layer 1 green (28/28), NOT committed.** Waiting for user confirmation.
 
@@ -90,13 +90,13 @@ Run on a scratch copy, not the working tree:
 
 Modified (tracked):
 - `backend/assets/schemas/beat.schema.json`, `category.schema.json`, `character.schema.json`, `prompt.schema.json` — added fields that `type_registry.json` write_scope already lists (see Deviations D3).
-- `backend/core/api/dependencies.py` — schema map key fixed to `<type>` (was `<type>.schema`). `AppContext(project_dir, assets_dir, backend, dsn)`: Postgres by default, `AVANDAI_REPO_BACKEND=file` overrides; `backend` argument overrides both.
+- `backend/core/api/dependencies.py` — schema map key fixed to `<type>` (was `<type>.schema`). `AppContext(project_dir, assets_dir, backend, dsn)`: Postgres by default, `HADDI_REPO_BACKEND=file` overrides; `backend` argument overrides both.
 - `backend/core/engine/commit_pipeline.py` — `commit_batch`, `record_pending`, `_persist` (single `save_many`, stale writes unstamped, `locked_dependent` conflicts), `_check_refs`.
 - `backend/core/engine/impact.py` — links-only BFS, `locked_conflicts`, `mark_stale`, `get_impact_preview`.
 - `backend/core/engine/patch_engine.py` — `validate_node`; write scope skipped for `user`; schema error path rendered as a plain string.
 - `backend/core/engine/rbac.py` — `can_write` returns True for `user`; locks still enforced.
 - `backend/core/store/file_repository.py` — injectable clock, `save(stamp)`, atomic `save_many`, meta documents, `purge()`.
-- `backend/core/store/postgres_repository.py` — injectable clock, `save_many` in one transaction, `avandai_meta` table, `purge()` (deletes this project's rows in all three tables).
+- `backend/core/store/postgres_repository.py` — injectable clock, `save_many` in one transaction, `haddi_meta` table, `purge()` (deletes this project's rows in all three tables).
 - `backend/tests/test_core.py`, `test_p2_chat.py`, `test_p3_llm.py`, `test_p4_api.py`, `test_t2_engine.py` — schema-key fix; placeholder role values replaced with enum values (D2); T2 palette fixture uses the object shape (D2). `test_t2_engine.py` and `test_p4_api.py` now pass `backend="file"` explicitly to `AppContext`, because they seed files on disk (D14).
 
 Added (untracked):

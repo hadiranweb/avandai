@@ -1,4 +1,4 @@
-# AVANDAI — Visual Content OS
+# haddi — Visual Content OS
 
 **Fractal Micro-Document Graph Engine for AI-assisted Animation Production**
 

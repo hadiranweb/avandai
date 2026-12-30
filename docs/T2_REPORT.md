@@ -17,7 +17,7 @@ NodeRepository (Postgres), patch_engine, rbac, locking, validator, manifest buil
 Test run output: `docs/T2_TEST_RUN.txt`.
 
 ## Files changed / added
-- `backend/core/store/postgres_repository.py` (new): JSONB `avandai_nodes` + `avandai_manifest`, same interface as FileRepository, self-initializing schema.
+- `backend/core/store/postgres_repository.py` (new): JSONB `haddi_nodes` + `haddi_manifest`, same interface as FileRepository, self-initializing schema.
 - `backend/core/engine/commit_pipeline.py` (new): single write path. Order: RBAC → apply in memory → graph validation → If-Match rev → atomic save → reindex → stale propagation → reindex (if stale changed) → event. Also `change_status()` for lifecycle transitions.
 - `backend/core/engine/patch_engine.py`: id-immutability guard.
 - `backend/core/engine/manifest.py`: deterministic `generated_at` (max `meta.updated_at`), `manifest_bytes()` canonical serializer, `rebuild_manifest` uses repo `save_manifest` when available.
@@ -37,7 +37,7 @@ Test run output: `docs/T2_TEST_RUN.txt`.
 
 ## Deviations and open items (need decision or follow-up)
 1. **Pending-patch optimistic locking is not enforced.** Patches proposed in chat are committed with `expected_rev=None`. The rev should be captured at proposal time and checked at commit. Not done yet; proposed as the first T2 follow-up.
-2. **Postgres is not the default store yet.** `PostgresRepository` is implemented and tested, but `AppContext` still uses `FileRepository`. Needs a config switch (for example `AVANDAI_STORE=postgres`). Decision needed on when to flip the default.
+2. **Postgres is not the default store yet.** `PostgresRepository` is implemented and tested, but `AppContext` still uses `FileRepository`. Needs a config switch (for example `HADDI_STORE=postgres`). Decision needed on when to flip the default.
 3. **`user` role cannot commit patches.** `RBAC.can_write("user", …)` is false, so the pipeline rejects user-initiated patches. The directive says the user can unlock and edit, so this is likely wrong, but it is a semantic question and was not decided silently.
 4. **Status changes skip the locked/approved guard.** This preserves the existing behavior. Whether agents may change status of an approved node is a product question.
 5. **Graph validation is referential only.** Parent, children, and link targets are checked. Registry rules (`allowed_links`, `allowed_children`) are not enforced in the pipeline yet. No agent can currently write `links`, so the risk is low.
@@ -45,4 +45,4 @@ Test run output: `docs/T2_TEST_RUN.txt`.
 7. **`chat_engine_v2.commit_all` has no direct behavioral test.** It is covered by the shared pipeline and the architecture guard, but there is no end-to-end session test for it yet.
 
 ## Dependencies
-- Added `psycopg[binary]` (3.x), using the existing PostgreSQL 17 at localhost:5432 (database `app_db`, tables prefixed `avandai_`).
+- Added `psycopg[binary]` (3.x), using the existing PostgreSQL 17 at localhost:5432 (database `app_db`, tables prefixed `haddi_`).

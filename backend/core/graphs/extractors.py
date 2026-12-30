@@ -79,7 +79,7 @@ class AnthropicExtractor:
         self.api_key = api_key or os.environ.get("ANTHROPIC_API_KEY")
         if not self.api_key:
             raise ValueError("ANTHROPIC_API_KEY not set")
-        self.model = model or os.environ.get("AVANDAI_BREAKDOWN_MODEL", DEFAULT_MODEL)
+        self.model = model or os.environ.get("HADDI_BREAKDOWN_MODEL", DEFAULT_MODEL)
         self.client = anthropic.Anthropic(api_key=self.api_key)
         self.record_dir = Path(record_dir) if record_dir else None
         self.max_tokens = max_tokens

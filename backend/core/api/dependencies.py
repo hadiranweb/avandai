@@ -40,8 +40,8 @@ class AppContext:
         Args:
             project_dir: Path to the project directory (contains .node.json files)
             assets_dir: Path to assets directory (defaults to graph-core/assets)
-            backend: 'postgres' (primary, default) or 'file'. Env AVANDAI_REPO_BACKEND overrides the default.
-            dsn: Postgres DSN (env AVANDAI_DATABASE_URL when omitted)
+            backend: 'postgres' (primary, default) or 'file'. Env HADDI_REPO_BACKEND overrides the default.
+            dsn: Postgres DSN (env HADDI_DATABASE_URL when omitted)
         """
         self.project_dir = Path(project_dir)
         self.assets_dir = Path(assets_dir) if assets_dir else Path(__file__).parent.parent.parent / "assets"
@@ -52,7 +52,7 @@ class AppContext:
         self.type_schemas = self._load_type_schemas()
         
         # Core engines
-        backend = (backend or _os.environ.get("AVANDAI_REPO_BACKEND", "postgres")).lower()
+        backend = (backend or _os.environ.get("HADDI_REPO_BACKEND", "postgres")).lower()
         if backend == "postgres":
             # project_id = project directory name, so one Postgres database holds many projects
             self.repo = PostgresRepository(dsn=dsn, project_id=self.project_dir.name)
