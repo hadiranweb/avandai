@@ -1,4 +1,4 @@
-# T2 Report — Core Engine (PARDEKHAN-MVP-001)
+# T2 Report — Core Engine (haddi-MVP-001)
 
 ## Scope (from directive)
 NodeRepository (Postgres), patch_engine, rbac, locking, validator, manifest builder (deterministic), impact/stale BFS, events.

@@ -1,5 +1,5 @@
 """
-test_t2_engine.py — T2 acceptance tests (PARDEKHAN-MVP-001).
+test_t2_engine.py — T2 acceptance tests (haddi-MVP-001).
 
 Acceptance criteria:
   - forbidden path rejected

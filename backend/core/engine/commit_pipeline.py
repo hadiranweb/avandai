@@ -1,7 +1,7 @@
 """
 commit_pipeline.py — The single write path for every node mutation.
 
-Single-node commit order (PARDEKHAN-MVP-001):
+Single-node commit order (haddi-MVP-001):
     1. RBAC               — can_write + locked/approved check      → 403
     2. Apply patch        — in memory (write scope, id guard, schemas) → 400
     3. Graph validation   — referential integrity of the candidate   → 400

@@ -447,6 +447,32 @@ def test_sample_loads_through_app_and_is_removable(backend):
         shutil.rmtree(tmp.parent, ignore_errors=True)
 
 
+def test_production_requires_database_url(backend):
+    """HADDI_ENV=production must refuse the dev DSN; an explicit HADDI_DATABASE_URL is used as-is."""
+    import os
+    from core.store.postgres_repository import resolve_dsn, DEFAULT_DSN
+    saved = {k: os.environ.get(k) for k in ("HADDI_ENV", "HADDI_DATABASE_URL")}
+    try:
+        os.environ.pop("HADDI_DATABASE_URL", None)
+        os.environ["HADDI_ENV"] = "production"
+        try:
+            resolve_dsn()
+            raise AssertionError("production without HADDI_DATABASE_URL must fail")
+        except RuntimeError:
+            pass
+        os.environ["HADDI_DATABASE_URL"] = "postgresql://u:p@db.example:5432/haddi"
+        assert_eq(resolve_dsn(), "postgresql://u:p@db.example:5432/haddi", "production DSN from env")
+        os.environ["HADDI_ENV"] = "development"
+        os.environ.pop("HADDI_DATABASE_URL", None)
+        assert_eq(resolve_dsn(), DEFAULT_DSN, "development keeps the dev default")
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 SCENARIOS = [
     test_sample_script_builds_clean_graph,
     test_inferred_and_ambiguous_tagging,
@@ -462,6 +488,7 @@ SCENARIOS = [
     test_breakdown_is_a_langgraph_and_agents_do_not_write,
     test_appcontext_defaults_to_postgres,
     test_sample_loads_through_app_and_is_removable,
+    test_production_requires_database_url,
 ]
 
 

@@ -1,5 +1,4 @@
-# rename avandai -> haddi: regression run — 2026-12-30T12:50:17Z (UTC)
-# db tables: haddi_nodes/haddi_manifest/haddi_meta; legacy: haddi_legacy_*
+# haddi regression run (after PARDEKHAN->haddi-MVP-001 and HADDI_ENV rule) — 2026-12-30T12:56:59Z (UTC)
 
 ===== tests/test_core.py =====
 P1 Core Engine — Unit Tests
@@ -126,7 +125,8 @@ exit=0
   ✅ test_appcontext_defaults_to_postgres
 ⚠️  No ANTHROPIC_API_KEY found. Using MockProvider.
   ✅ test_sample_loads_through_app_and_is_removable
-Scenarios [file]: 14 passed, 0 failed, 14 total
+  ✅ test_production_requires_database_url
+Scenarios [file]: 15 passed, 0 failed, 15 total
 == backend: postgres ==
   ✅ test_sample_script_builds_clean_graph
   ✅ test_inferred_and_ambiguous_tagging
@@ -144,8 +144,9 @@ Scenarios [file]: 14 passed, 0 failed, 14 total
   ✅ test_appcontext_defaults_to_postgres
 ⚠️  No ANTHROPIC_API_KEY found. Using MockProvider.
   ✅ test_sample_loads_through_app_and_is_removable
-Scenarios [postgres]: 14 passed, 0 failed, 14 total
-Results: 28 passed, 0 failed, 28 total
+  ✅ test_production_requires_database_url
+Scenarios [postgres]: 15 passed, 0 failed, 15 total
+Results: 30 passed, 0 failed, 30 total
 exit=0
 
 ===== validate_contracts.py =====

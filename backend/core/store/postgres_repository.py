@@ -24,6 +24,21 @@ from .canonical import canonical_bytes  # noqa: F401  (kept for parity)
 
 
 DEFAULT_DSN = "postgresql://postgres:postgres@localhost:5432/app_db"
+
+
+def resolve_dsn(dsn: str = None) -> str:
+    """Explicit argument > HADDI_DATABASE_URL > dev default.
+
+    HADDI_ENV=production makes HADDI_DATABASE_URL mandatory (no dev fallback).
+    """
+    if dsn:
+        return dsn
+    env_dsn = os.environ.get("HADDI_DATABASE_URL")
+    if env_dsn:
+        return env_dsn
+    if os.environ.get("HADDI_ENV", "").strip().lower() == "production":
+        raise RuntimeError("HADDI_DATABASE_URL is required when HADDI_ENV=production")
+    return DEFAULT_DSN
 _META_NAME = re.compile(r"^[A-Za-z0-9_\-]+$")
 
 SCHEMA_SQL = """
@@ -63,7 +78,7 @@ class PostgresRepository:
 
     def __init__(self, dsn: str = None, project_id: str = "default",
                  clock: Optional[Callable[[], str]] = None):
-        self.dsn = dsn or os.environ.get("HADDI_DATABASE_URL", DEFAULT_DSN)
+        self.dsn = resolve_dsn(dsn)
         self.project_id = project_id
         self.clock: Callable[[], str] = clock or _utc_now_iso
         self._lock = threading.RLock()

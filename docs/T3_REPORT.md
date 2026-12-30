@@ -1,4 +1,4 @@
-# T3 Report — breakdown_graph (PARDEKHAN-MVP-001 / haddi)
+# T3 Report — breakdown_graph (haddi-MVP-001 / haddi)
 
 Status: **implemented, Layer 1 green (28/28), NOT committed.** Waiting for user confirmation.
 
