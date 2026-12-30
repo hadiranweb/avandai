@@ -127,9 +127,10 @@ Added (untracked):
 - **D13. Stale duplicate package `backend/app/`.** It is tracked in git, is imported by nothing, and uses the old FileRepository wiring. The live app is `backend/core/api/`. I did not touch `backend/app/`. Proposal: delete it in a separate commit, after the user confirms.
 - **D14. Existing suites pinned to the file backend.** `test_t2_engine.py` and `test_p4_api.py` seed files with `FileRepository` and then build `AppContext` on the same folder. Without `backend="file"` they would read Postgres and not see the seeded data. Their assertions are unchanged.
 
-## Not committed / not pushed
+## Commit / push status
 
-Nothing has been committed or pushed for T3. Commit and push wait for the user's confirmation. The push will use the token the user supplied, which is never written to files or commands.
+- Committed locally: `135b1c5` ("feat(T3): breakdown_graph, sample fixtures, canonical export, Postgres default"), on top of `dfdee81`.
+- **Not pushed.** `git push origin main` failed with "could not read Username for 'https://github.com'": no GitHub credentials in this sandbox. The user must supply the token. It will be used only in the push command and never written to files or logs.
 
 ## Next-task proposal (not started)
 
